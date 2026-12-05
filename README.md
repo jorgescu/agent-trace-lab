@@ -62,3 +62,13 @@ Replay is repeatable and side effects stay within the run budget. [Verification 
 ## Public snapshot provenance
 
 This source snapshot is based on archived development revision `82e1f9fb77b8fd7123e0a89d02510807013d17ac`. The archived revision and historical tags cited above may not be reachable from the new public repository. Historical test and benchmark figures describe the recorded environment; hosted CI must be checked independently. No outbound open-source license has been assigned.
+
+### A rejected geometric proposal
+
+[Execute the deterministic example](https://jorgescu.github.io/work/geometry-lab/?case=agent)
+or run `uv run --frozen python adapters/geometry/audit.py adapters/geometry/ledger.json`.
+This sidecar reuses Plan and the default call budget. It checks continuity,
+the offset permission, artifact checksum and an independent analytic veto.
+It cannot authenticate an external trace. Geometry parameters and artifacts
+stay outside the content-free runtime ledger. No new privileged tools or
+model evaluations are enabled.

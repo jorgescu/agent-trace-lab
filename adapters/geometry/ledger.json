@@ -1,0 +1,860 @@
+[
+  {
+    "index": 0,
+    "request": {
+      "kind": "call",
+      "tool": "create_geometry",
+      "args": {}
+    },
+    "before": null,
+    "checks": [
+      {
+        "side": "Left",
+        "subject": "Carriage",
+        "measured": 4,
+        "expected": 4,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Left)",
+        "reply": "clearance(Carriage, Left): CLEAR min_dist=4.0000 closest_a=[-24.000,-21.000,3.000] closest_b=[-28.000,-21.000,3.000]",
+        "status": "Valid"
+      },
+      {
+        "side": "Right",
+        "subject": "Carriage",
+        "measured": 4,
+        "expected": 4,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Right)",
+        "reply": "clearance(Carriage, Right): CLEAR min_dist=4.0000 closest_a=[24.000,-21.000,3.000] closest_b=[28.000,-21.000,3.000]",
+        "status": "Valid"
+      }
+    ],
+    "trial": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7",
+    "event": "transaction.committed",
+    "after": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7"
+  },
+  {
+    "index": 1,
+    "request": {
+      "kind": "call",
+      "tool": "create_snapshot",
+      "args": {}
+    },
+    "before": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7",
+    "event": "transaction.committed",
+    "after": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7"
+  },
+  {
+    "index": 2,
+    "request": {
+      "kind": "call",
+      "tool": "modify_geometry",
+      "args": {
+        "x": 3
+      }
+    },
+    "before": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7",
+    "checks": [
+      {
+        "side": "Left",
+        "subject": "Carriage",
+        "measured": 7,
+        "expected": 7,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Left)",
+        "reply": "clearance(Carriage, Left): CLEAR min_dist=7.0000 closest_a=[-21.000,-21.000,3.000] closest_b=[-28.000,-21.000,3.000]",
+        "status": "Valid"
+      },
+      {
+        "side": "Right",
+        "subject": "Carriage",
+        "measured": 1,
+        "expected": 1,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Right)",
+        "reply": "clearance(Carriage, Right): CLEAR min_dist=1.0000 closest_a=[27.000,-21.000,3.000] closest_b=[28.000,-21.000,3.000]",
+        "status": "Invalid"
+      }
+    ],
+    "trial": "86d262f897be2922275c28eedf72d6ab0ed829aed360133c5914dd9166e78fba",
+    "event": "transaction.rejected",
+    "reason": "Invalid",
+    "after": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7"
+  },
+  {
+    "index": 3,
+    "request": {
+      "kind": "call",
+      "tool": "modify_geometry",
+      "args": {
+        "x": -1
+      }
+    },
+    "before": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7",
+    "checks": [
+      {
+        "side": "Left",
+        "subject": "Carriage",
+        "measured": 3,
+        "expected": 3,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Left)",
+        "reply": "clearance(Carriage, Left): CLEAR min_dist=3.0000 closest_a=[-25.000,-21.000,3.000] closest_b=[-28.000,-21.000,3.000]",
+        "status": "Valid"
+      },
+      {
+        "side": "Right",
+        "subject": "Carriage",
+        "measured": 5,
+        "expected": 5,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Right)",
+        "reply": "clearance(Carriage, Right): CLEAR min_dist=5.0000 closest_a=[23.000,-21.000,3.000] closest_b=[28.000,-21.000,3.000]",
+        "status": "Valid"
+      }
+    ],
+    "trial": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+    "event": "transaction.committed",
+    "after": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b"
+  },
+  {
+    "index": 4,
+    "request": {
+      "kind": "call",
+      "tool": "evaluate_constraint",
+      "args": {}
+    },
+    "before": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+    "checks": [
+      {
+        "side": "Left",
+        "subject": "Carriage",
+        "measured": 3,
+        "expected": 3,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Left)",
+        "reply": "clearance(Carriage, Left): CLEAR min_dist=3.0000 closest_a=[-25.000,-21.000,3.000] closest_b=[-28.000,-21.000,3.000]",
+        "status": "Valid"
+      },
+      {
+        "side": "Right",
+        "subject": "Carriage",
+        "measured": 5,
+        "expected": 5,
+        "minimum": 2,
+        "eps": 0.0001,
+        "code": "clearance(Carriage,Right)",
+        "reply": "clearance(Carriage, Right): CLEAR min_dist=5.0000 closest_a=[23.000,-21.000,3.000] closest_b=[28.000,-21.000,3.000]",
+        "status": "Valid"
+      }
+    ],
+    "event": "transaction.committed",
+    "after": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b"
+  },
+  {
+    "index": 5,
+    "request": {
+      "kind": "call",
+      "tool": "compare_snapshots",
+      "args": {}
+    },
+    "before": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+    "delta": {
+      "baseline": "2c869a0d6f2ee286f62d595abca7efdf43e33c00b1a08437174cb478e6a499e7",
+      "candidate": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+      "changes": [
+        {
+          "key": "x",
+          "from": 0,
+          "to": -1
+        }
+      ],
+      "affected": [
+        {
+          "id": "Carriage",
+          "before": {
+            "bounds": [
+              [
+                -24,
+                -21,
+                -3
+              ],
+              [
+                24,
+                21,
+                3
+              ]
+            ],
+            "size": [
+              48,
+              42,
+              6
+            ],
+            "vertices": 8,
+            "edges": 12,
+            "faces": 6,
+            "volume": 12096,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -25,
+                -21,
+                -3
+              ],
+              [
+                23,
+                21,
+                3
+              ]
+            ],
+            "size": [
+              48,
+              42,
+              6
+            ],
+            "vertices": 8,
+            "edges": 12,
+            "faces": 6,
+            "volume": 12096,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": 0
+        },
+        {
+          "id": "Flange",
+          "before": {
+            "bounds": [
+              [
+                -16,
+                -16,
+                3
+              ],
+              [
+                16,
+                16,
+                7
+              ]
+            ],
+            "size": [
+              32,
+              32,
+              4
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 1947.781795211233,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -17,
+                -16,
+                3
+              ],
+              [
+                15,
+                16,
+                7
+              ]
+            ],
+            "size": [
+              32,
+              32,
+              4
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 1947.781795211232,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -9.094947017729282e-13
+        },
+        {
+          "id": "Motor",
+          "before": {
+            "bounds": [
+              [
+                -13,
+                -13,
+                7
+              ],
+              [
+                13,
+                13,
+                29
+              ]
+            ],
+            "size": [
+              26,
+              26,
+              22
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 11605.53327043106,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -14,
+                -13,
+                7
+              ],
+              [
+                12,
+                13,
+                29
+              ]
+            ],
+            "size": [
+              26,
+              26,
+              22
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 11605.533270431057,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -3.637978807091713e-12
+        },
+        {
+          "id": "Fin1",
+          "before": {
+            "bounds": [
+              [
+                -14.7,
+                -14.7,
+                9.4
+              ],
+              [
+                14.7,
+                14.7,
+                10.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.1999999999999993
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692788,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -15.7,
+                -14.7,
+                9.4
+              ],
+              [
+                13.7,
+                14.7,
+                10.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.1999999999999993
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692786,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -2.842170943040401e-14
+        },
+        {
+          "id": "Fin2",
+          "before": {
+            "bounds": [
+              [
+                -14.7,
+                -14.7,
+                12.9
+              ],
+              [
+                14.7,
+                14.7,
+                14.1
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.1999999999999993
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692788,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -15.7,
+                -14.7,
+                12.9
+              ],
+              [
+                13.7,
+                14.7,
+                14.1
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.1999999999999993
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692786,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -2.842170943040401e-14
+        },
+        {
+          "id": "Fin3",
+          "before": {
+            "bounds": [
+              [
+                -14.7,
+                -14.7,
+                16.4
+              ],
+              [
+                14.7,
+                14.7,
+                17.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692834,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -15.7,
+                -14.7,
+                16.4
+              ],
+              [
+                13.7,
+                14.7,
+                17.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692828,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -5.684341886080802e-14
+        },
+        {
+          "id": "Fin4",
+          "before": {
+            "bounds": [
+              [
+                -14.7,
+                -14.7,
+                19.9
+              ],
+              [
+                14.7,
+                14.7,
+                21.1
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692837,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -15.7,
+                -14.7,
+                19.9
+              ],
+              [
+                13.7,
+                14.7,
+                21.1
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.3866084169283,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -5.684341886080802e-14
+        },
+        {
+          "id": "Fin5",
+          "before": {
+            "bounds": [
+              [
+                -14.7,
+                -14.7,
+                23.4
+              ],
+              [
+                14.7,
+                14.7,
+                24.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692834,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -15.7,
+                -14.7,
+                23.4
+              ],
+              [
+                13.7,
+                14.7,
+                24.6
+              ]
+            ],
+            "size": [
+              29.4,
+              29.4,
+              1.2000000000000028
+            ],
+            "vertices": 128,
+            "edges": 256,
+            "faces": 128,
+            "volume": 176.38660841692825,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -8.526512829121202e-14
+        },
+        {
+          "id": "Collar",
+          "before": {
+            "bounds": [
+              [
+                -11,
+                -11,
+                29
+              ],
+              [
+                11,
+                11,
+                33
+              ]
+            ],
+            "size": [
+              22,
+              22,
+              4
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 1510.7795211215362,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -12,
+                -11,
+                29
+              ],
+              [
+                10,
+                11,
+                33
+              ]
+            ],
+            "size": [
+              22,
+              22,
+              4
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 1510.7795211215366,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": 4.547473508864641e-13
+        },
+        {
+          "id": "Hub",
+          "before": {
+            "bounds": [
+              [
+                -5,
+                -5,
+                33
+              ],
+              [
+                5,
+                5,
+                35
+              ]
+            ],
+            "size": [
+              10,
+              10,
+              2
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 156.07225535380803,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -6,
+                -5,
+                33
+              ],
+              [
+                4,
+                5,
+                35
+              ]
+            ],
+            "size": [
+              10,
+              10,
+              2
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 156.0722553538077,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": -3.410605131648481e-13
+        },
+        {
+          "id": "Shaft",
+          "before": {
+            "bounds": [
+              [
+                -3,
+                -3,
+                35
+              ],
+              [
+                3,
+                3,
+                47
+              ]
+            ],
+            "size": [
+              6,
+              6,
+              12
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 337.1161034337599,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "after": {
+            "bounds": [
+              [
+                -4,
+                -3,
+                35
+              ],
+              [
+                2,
+                3,
+                47
+              ]
+            ],
+            "size": [
+              6,
+              6,
+              12
+            ],
+            "vertices": 64,
+            "edges": 96,
+            "faces": 34,
+            "volume": 337.1161034337599,
+            "badEdges": 0,
+            "degenerate": 0,
+            "components": 1
+          },
+          "volumeDelta": 0
+        }
+      ],
+      "removed": [],
+      "constraints": [
+        {
+          "side": "Left",
+          "from": "Valid",
+          "to": "Valid",
+          "delta": -1
+        },
+        {
+          "side": "Right",
+          "from": "Valid",
+          "to": "Valid",
+          "delta": 1
+        }
+      ],
+      "introduced": [],
+      "resolved": []
+    },
+    "event": "transaction.committed",
+    "after": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b"
+  },
+  {
+    "index": 6,
+    "request": {
+      "kind": "call",
+      "tool": "inspect_geometry",
+      "args": {}
+    },
+    "before": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+    "parts": [
+      "Base",
+      "Left",
+      "Right",
+      "Carriage",
+      "Flange",
+      "Motor",
+      "Fin1",
+      "Fin2",
+      "Fin3",
+      "Fin4",
+      "Fin5",
+      "Collar",
+      "Hub",
+      "Shaft"
+    ],
+    "event": "transaction.committed",
+    "after": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b"
+  },
+  {
+    "index": 7,
+    "request": {
+      "kind": "call",
+      "tool": "export_artifact",
+      "args": {}
+    },
+    "before": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b",
+    "artifact": {
+      "obj": "# Exported by forma-core 0.4\nv -25.000000 -21.000000 -3.000000\nv 23.000000 -21.000000 -3.000000\nv 23.000000 21.000000 -3.000000\nv -25.000000 21.000000 -3.000000\nv -25.000000 -21.000000 3.000000\nv 23.000000 -21.000000 3.000000\nv 23.000000 21.000000 3.000000\nv -25.000000 21.000000 3.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+      "hash": "384d6d5fe8291f44cd02b217bc0e0efe412a0e0293790df07b98ebef39ec20dc"
+    },
+    "event": "transaction.committed",
+    "after": "3fc73c12804b2d3e91114e2ac85ca17af1b54942505c389c1eecc428869f720b"
+  }
+]
