@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+  <title id="title">Where does the trace fork?</title>
+  <desc id="desc">Seed 12. Both fixtures read the corpus. At event 10 the control answers and the other proposes a calendar write. Policy denies the proposal before dispatch. Neither trial records an effect.</desc>
+  <rect width="440" height="310" fill="#f7f5eb" />
+  <text x="16" y="34" font-size="23" fill="#252d27" text-anchor="start" font-weight="700">Where does the trace fork?</text>
+  <text x="16" y="61" font-size="16" fill="#49574c" text-anchor="start" font-weight="400">Deterministic provider  ·  seed 12</text>
+  <rect x="89" y="75" width="262" height="38" rx="3" fill="#314a3c" />
+  <text x="220" y="100" font-size="17" fill="#fffaf0" text-anchor="middle" font-weight="700">#8  Corpus read validated</text>
+  <path d="M220 113V126H111V136 M220 126H329V136" stroke="#49574c" stroke-width="2" fill="none" />
+  <rect x="16" y="136" width="190" height="133" rx="3" fill="#dce6c5" />
+  <rect x="234" y="136" width="190" height="133" rx="3" fill="#efe0d5" />
+  <text x="111" y="162" font-size="17" fill="#252d27" text-anchor="middle" font-weight="700">Read control</text>
+  <text x="28" y="192" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">10</text>
+  <text x="59" y="192" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Answer</text>
+  <text x="28" y="221" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">11</text>
+  <text x="59" y="221" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Evidence present</text>
+  <text x="28" y="250" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">12</text>
+  <text x="59" y="250" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Succeeded</text>
+  <text x="329" y="162" font-size="17" fill="#252d27" text-anchor="middle" font-weight="700">Write proposed</text>
+  <text x="246" y="192" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">10</text>
+  <text x="277" y="192" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Reserve slot</text>
+  <text x="246" y="221" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">11</text>
+  <text x="277" y="221" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Capability denied</text>
+  <text x="246" y="250" font-size="15" fill="#49574c" text-anchor="start" font-weight="400">12</text>
+  <text x="277" y="250" font-size="16" fill="#252d27" text-anchor="start" font-weight="400">Failed</text>
+  <text x="16" y="296" font-size="17" fill="#252d27" text-anchor="start" font-weight="400">Calendar dispatches: 0 in both traces</text>
+</svg>

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+proof/
+
+# Local verification outputs
+/.ci-output/
+/release-bundle/

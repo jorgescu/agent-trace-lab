@@ -1,0 +1,9 @@
+{
+  "project": "agent-trace",
+  "pip_locks": [
+    "ci/requirements.txt"
+  ],
+  "artifacts": [
+    "dist/*.whl"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "project": "agent-trace",
+  "seed": 12,
+  "inputs": [
+    "src/agent_trace/fixtures/golden.jsonl",
+    "src/agent_trace/fixtures/tasks.jsonl"
+  ],
+  "seeds": 8,
+  "warmup": 1
+}

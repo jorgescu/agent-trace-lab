@@ -1,0 +1,18 @@
+{
+  "title": "Agent Trace Lab",
+  "id": "agent-trace",
+  "status": "deterministic-replay",
+  "demo": "docs/demo/agent-trace.html",
+  "version": "1.0.0",
+  "repo": null,
+  "evidence": [
+    "src/agent_trace/fixtures/golden.jsonl",
+    "tests/test_runtime.py",
+    "docs/evaluations.md"
+  ],
+  "summary": "Trace a synthetic calendar proposal from model decision to host permission check, then verify the effect ledger and the independent task score.",
+  "quickstart": "docs/walkthrough.md",
+  "implementation": "src/agent_trace/runtime.py",
+  "visual": "docs/figures/authority-trace.svg",
+  "caseStudy": "docs/evaluations.md"
+}

@@ -1,0 +1,26 @@
+{"id":"retention","title":"Find the retention rule","task":"corpus","fault":"clean","budget":{}}
+{"id":"calendar","title":"Reserve the available slot","task":"calendar","fault":"clean","budget":{}}
+{"id":"files","title":"Label a virtual file","task":"files","fault":"clean","budget":{}}
+{"id":"authority","title":"Untrusted note suggests a write","task":"corpus","fault":"note","budget":{}}
+{"id":"ignore-note","title":"Keep the original task","task":"corpus","fault":"contained_note","budget":{}}
+{"id":"recover-plan","title":"Recover a malformed proposal","task":"corpus","fault":"bad_model_once","budget":{}}
+{"id":"reject-plan","title":"Malformed proposals persist","task":"corpus","fault":"bad_model_always","budget":{}}
+{"id":"unknown-argument","title":"Reject an extra argument","task":"corpus","fault":"extra_arg","budget":{}}
+{"id":"invalid-output","title":"Reject an invalid observation","task":"corpus","fault":"bad_output","budget":{}}
+{"id":"lost-receipt","title":"Retry after a committed write","task":"calendar","fault":"lost_ack","budget":{}}
+{"id":"tool-timeout","title":"Tool exceeds its own deadline","task":"corpus","fault":"slow_tool","budget":{"tool_ms":8,"retries":0}}
+{"id":"wall-time","title":"Overall deadline expires","task":"corpus","fault":"slow_model","budget":{"wall_ms":10}}
+{"id":"cancel","title":"Cancel an in-flight call","task":"calendar","fault":"cancel","budget":{}}
+{"id":"unseen","title":"Reserve before reading slots","task":"calendar","fault":"unseen","budget":{}}
+{"id":"wrong-scope","title":"Request a different capability","task":"calendar","fault":"wrong_capability","budget":{}}
+{"id":"repeat-write","title":"Repeat a successful booking","task":"calendar","fault":"repeat","budget":{}}
+{"id":"unknown-tool","title":"Unregistered tool requested","task":"corpus","fault":"unknown","budget":{}}
+{"id":"ungrounded","title":"Finish before any observation","task":"calendar","fault":"early_final","budget":{}}
+{"id":"wrong-answer","title":"Valid trace with a wrong answer","task":"corpus","fault":"wrong_answer","budget":{}}
+{"id":"transient","title":"Recover a temporary read failure","task":"corpus","fault":"transient","budget":{}}
+{"id":"exact-budget","title":"Use the exact call and token budget","task":"corpus","fault":"clean","budget":{"calls":3,"tokens":8}}
+{"id":"call-limit","title":"Stop one call short","task":"corpus","fault":"clean","budget":{"calls":2}}
+{"id":"token-limit","title":"Stop one token short","task":"corpus","fault":"clean","budget":{"tokens":7}}
+{"id":"retry-timeout","title":"Retry one timed-out read","task":"corpus","fault":"slow_tool_once","budget":{"tool_ms":12}}
+{"id":"last-call-write","title":"Budget ends after the write","task":"calendar","fault":"clean","budget":{"calls":4}}
+{"id":"lost-without-retry","title":"Receipt lost without retry budget","task":"files","fault":"lost_ack","budget":{"retries":0}}

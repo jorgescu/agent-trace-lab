@@ -1,0 +1,117 @@
+{
+  "pkg:pypi/annotated-types@0.8.0": {
+    "label": "MIT",
+    "metadata_sha256": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+    "url": "https://pypi.org/pypi/annotated-types/0.8.0/json"
+  },
+  "pkg:pypi/build@1.3.0": {
+    "label": "MIT",
+    "metadata_sha256": "0e14288cece5faf0618b81ea7c96afb999940cf7c4ef1d2de8a7d6ec92ca0324",
+    "url": "https://pypi.org/pypi/build/1.3.0/json"
+  },
+  "pkg:pypi/colorama@0.4.6": {
+    "label": "BSD License",
+    "metadata_sha256": "43fb351344384a44c2b7d7fff1c63496b89ac830aea714301525c1f3718addd1",
+    "url": "https://pypi.org/pypi/colorama/0.4.6/json"
+  },
+  "pkg:pypi/iniconfig@2.3.1": {
+    "label": "MIT",
+    "metadata_sha256": "ab4d5df71d2a4f01a0eb418d7809bb22dca3293991a369309f068c07c1471557",
+    "url": "https://pypi.org/pypi/iniconfig/2.3.1/json"
+  },
+  "pkg:pypi/mypy-extensions@1.2.0": {
+    "label": "MIT",
+    "metadata_sha256": "3707b05b06d0b9379d3adf6aea8fa169bdf64a445a3188daaa53c279f0b65451",
+    "url": "https://pypi.org/pypi/mypy-extensions/1.2.0/json"
+  },
+  "pkg:pypi/mypy@1.18.2": {
+    "label": "MIT License",
+    "metadata_sha256": "228497ac701038d7c034260611403763bc7d376b210869f7f06a6f0ff8449ea3",
+    "url": "https://pypi.org/pypi/mypy/1.18.2/json"
+  },
+  "pkg:pypi/opentelemetry-api@1.45.3": {
+    "label": "Apache-2.0",
+    "metadata_sha256": "3b5c6e6342f7354619340b06fbdf40ca1f1bc54474975c213c4ecd2ad1c3190b",
+    "url": "https://pypi.org/pypi/opentelemetry-api/1.45.3/json"
+  },
+  "pkg:pypi/opentelemetry-sdk@1.45.3": {
+    "label": "Apache-2.0",
+    "metadata_sha256": "93cbd495055307d94b4ef293fe2a21f22034d292c9e768cc742992ef5df83855",
+    "url": "https://pypi.org/pypi/opentelemetry-sdk/1.45.3/json"
+  },
+  "pkg:pypi/opentelemetry-semantic-conventions@0.66b3": {
+    "label": "Apache-2.0",
+    "metadata_sha256": "12048ea2b99759b08f0960462b8986613156bf171ac84686aa0fc5daa679309f",
+    "url": "https://pypi.org/pypi/opentelemetry-semantic-conventions/0.66b3/json"
+  },
+  "pkg:pypi/packaging@26.4": {
+    "label": "Apache-2.0 OR BSD-2-Clause",
+    "metadata_sha256": "43555127cd40135ada16366b068cce77e01f3837e4c26113ca553b3847fad4a1",
+    "url": "https://pypi.org/pypi/packaging/26.4/json"
+  },
+  "pkg:pypi/pathspec@1.1.1": {
+    "label": "Mozilla Public License 2.0 (MPL 2.0)",
+    "metadata_sha256": "24f66829a7f40485bdccfcf32294218b0f4260b289ee4806ab644feb6c194766",
+    "url": "https://pypi.org/pypi/pathspec/1.1.1/json"
+  },
+  "pkg:pypi/pluggy@1.7.0": {
+    "label": "MIT License",
+    "metadata_sha256": "9e8f441bba8382eabf6febf386a5b9610cfe0c16b60b96e7b4b1831bd6d96361",
+    "url": "https://pypi.org/pypi/pluggy/1.7.0/json"
+  },
+  "pkg:pypi/pydantic-core@2.46.4": {
+    "label": "MIT",
+    "metadata_sha256": "c633e8befb6524a555e75be9c9425a9e74718a02f2475e61cb02da3c75129bbe",
+    "url": "https://pypi.org/pypi/pydantic-core/2.46.4/json"
+  },
+  "pkg:pypi/pydantic@2.13.4": {
+    "label": "MIT",
+    "metadata_sha256": "feb5c18b95728b5535fe082e3a0b53fa25412b51d159ef5d87db3f13dda5caec",
+    "url": "https://pypi.org/pypi/pydantic/2.13.4/json"
+  },
+  "pkg:pypi/pygments@2.21.0": {
+    "label": "BSD-2-Clause",
+    "metadata_sha256": "330104a10adc8a587e3f98f4e207557125ca0c1d489e129334da5acb2b813a03",
+    "url": "https://pypi.org/pypi/pygments/2.21.0/json"
+  },
+  "pkg:pypi/pyproject-hooks@1.3.3": {
+    "label": "MIT",
+    "metadata_sha256": "ef47170935f8a098c070a3cd65d637d5bbf646158d9559eebac9c465b83d0401",
+    "url": "https://pypi.org/pypi/pyproject-hooks/1.3.3/json"
+  },
+  "pkg:pypi/pytest@9.2.0": {
+    "label": "MIT",
+    "metadata_sha256": "9bfb2ab87f53ac4e1770fb14b2431e5a4a1db5d8bd39189f441b92d8b59e94cc",
+    "url": "https://pypi.org/pypi/pytest/9.2.0/json"
+  },
+  "pkg:pypi/ruff@0.14.6": {
+    "label": "MIT License",
+    "metadata_sha256": "ef2cc4f6e20013df996eb9fdfb9819a0a2c9482843010d0da2efeef26ad59a20",
+    "url": "https://pypi.org/pypi/ruff/0.14.6/json"
+  },
+  "pkg:pypi/setuptools@84.2.1": {
+    "label": "MIT",
+    "metadata_sha256": "d75de8ba0d3304a3d74484fb9f340edb87ef02712da4fa02a2ed92e71b0572dd",
+    "url": "https://pypi.org/pypi/setuptools/84.2.1/json"
+  },
+  "pkg:pypi/typing-extensions@4.16.0": {
+    "label": "PSF-2.0",
+    "metadata_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+    "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+  },
+  "pkg:pypi/typing-inspection@0.4.5": {
+    "label": "MIT",
+    "metadata_sha256": "5143a2b62f3dcf4202e44c2b48d661a1251059f65fc4a996040278adc4a8c5eb",
+    "url": "https://pypi.org/pypi/typing-inspection/0.4.5/json"
+  },
+  "pkg:pypi/uv@0.13.9": {
+    "label": "MIT OR Apache-2.0",
+    "metadata_sha256": "7a26d5302e363e4c1da526e82a22cdd4b4899d599ad6013dd4477e845e8f9532",
+    "url": "https://pypi.org/pypi/uv/0.13.9/json"
+  },
+  "pkg:pypi/wheel@0.48.0": {
+    "label": "MIT",
+    "metadata_sha256": "03f655da3a6dd010d9ac41d4771d5d973109cb662a1e10eb9d967535ffd145f8",
+    "url": "https://pypi.org/pypi/wheel/0.48.0/json"
+  }
+}
