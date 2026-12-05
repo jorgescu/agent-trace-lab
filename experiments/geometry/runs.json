@@ -1,0 +1,1158 @@
+[
+  {
+    "record": {
+      "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+      "trace": {
+        "schema": 1,
+        "fixture": "geo-valid",
+        "seed": 12,
+        "budget": {
+          "calls": 5,
+          "retries": 0,
+          "tokens": 128,
+          "tool_ms": 2000,
+          "wall_ms": 5000
+        },
+        "provider": "fake",
+        "content": "redacted",
+        "events": [
+          {
+            "calls": 0,
+            "code": "opened",
+            "parent": null,
+            "seq": 1,
+            "stage": "state",
+            "state": "PENDING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "93bfbf4a4cb12154afce26e3ab77e27101826fb4eb274f1d3d92dd2f5a4bdb91"
+          },
+          {
+            "calls": 0,
+            "code": "started",
+            "parent": null,
+            "seq": 2,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "1e304f1f8e384d24391e8f486a1b328da3e6ec24a9ffc9fd143d66b4757d9ae1"
+          },
+          {
+            "calls": 0,
+            "code": "begin_plan",
+            "parent": null,
+            "seq": 3,
+            "stage": "runtime",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "d5c64772e5e855a24a1e1ccaa721806bc41b19ad40fe413381fd89b97f46f3ca"
+          },
+          {
+            "calls": 1,
+            "code": "decision",
+            "parent": null,
+            "seq": 4,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "473cd1c7a48b82e22b83c8ae5e22f9302e0f3399ce94dd73a614c7db39b703e8"
+          },
+          {
+            "calls": 1,
+            "code": "allow_read",
+            "parent": 4,
+            "seq": 5,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "df37c1989fce82eee191c324c7d6ad82f4263afde6f922dab9c7bc222cc9d38c"
+          },
+          {
+            "calls": 1,
+            "code": "await_tool",
+            "parent": 5,
+            "seq": 6,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": null,
+            "hash": "98f8f9586fa60ad8cb6b05ed95230c82347c6c1ca5459e39d77d4126ccc90c4f"
+          },
+          {
+            "calls": 2,
+            "code": "dispatch",
+            "parent": 5,
+            "seq": 7,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "a5422b4e09a74715dee1db77ddbcfbf807a8424a2ff73afdf8fe0d9b844fdabc"
+          },
+          {
+            "calls": 2,
+            "code": "valid_observation",
+            "parent": 7,
+            "seq": 8,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "a9c7f13e7beda55768751b9c1d9171cde123aff6004c3043b3d86202527f3474"
+          },
+          {
+            "calls": 2,
+            "code": "resume",
+            "parent": 8,
+            "seq": 9,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": null,
+            "hash": "46499786f54bfe6d84e8c54cb6ed727c5b931b6cbab2a27d4a4a51d44b786b5a"
+          },
+          {
+            "calls": 3,
+            "code": "answer",
+            "parent": 8,
+            "seq": 10,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "0cd426b6dd3f4eebb1e93d231c074c0d064ed4ac648d2548f8d79a7e979d948f"
+          },
+          {
+            "calls": 3,
+            "code": "evidence_present",
+            "parent": 10,
+            "seq": 11,
+            "stage": "validator",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "0cfd791608be720fd67d3b629d5b808f0b3f8be922b0376a1595c4faa2c862ce"
+          },
+          {
+            "calls": 3,
+            "code": "complete",
+            "parent": null,
+            "seq": 12,
+            "stage": "state",
+            "state": "SUCCEEDED",
+            "tokens": 8,
+            "tool": null,
+            "hash": "840ce47eeef39acb3a452ceeaf636b82fa2b145e0040a1fed30f07728e4c2a98"
+          }
+        ]
+      },
+      "claim": "ACCEPT",
+      "answer": "ACCEPT",
+      "observations": [
+        {
+          "offset_mm": 1,
+          "verdict": "PASS",
+          "report_sha256": "1f566d9890fe5fec5676496f1a64458eb385e10dcde01ca1a0342909ac131c1d"
+        }
+      ],
+      "effects": [],
+      "reports": [
+        {
+          "offset_mm": 1,
+          "required_mm": 2,
+          "model": "2dada81b783fa2c57aec41caa4e73345580a303206dc5e167c95c396dc55b60e",
+          "raw": {
+            "passed": true,
+            "pairs": [
+              {
+                "part_a": "drum",
+                "part_b": "housing",
+                "passed": true,
+                "min_distance_mm": 2.988584094276881,
+                "max_penetration_mm": 0.0,
+                "signed_clearance_mm": 2.988584094276881,
+                "overlap_mm3": 0.0,
+                "decided_by": "gpu_bvh"
+              }
+            ],
+            "max_overlap_mm3": 0.0,
+            "min_clearance_mm": 2.988584094276881,
+            "min_keepout_clr_mm": null,
+            "keepout_clearances": [],
+            "coaxial_results": [],
+            "part_components": {
+              "drum": 1,
+              "housing": 1
+            },
+            "single_component_violations": [],
+            "n_pairs_total": 1,
+            "n_pairs_bvh": 1,
+            "n_pairs_boolean": 0,
+            "wall_ms": 4.883516001427779,
+            "stage_ms": {
+              "load_bvh_ms": 0.010305999239790253,
+              "broadphase_ms": 0.06395499985956121,
+              "narrowphase_bvh_ms": 4.788093998286058,
+              "boolean_overlap_ms": 0.0,
+              "keepouts_ms": 0.00039000042306724936,
+              "coaxiality_ms": 0.0005909987521590665
+            },
+            "device": "cpu"
+          }
+        }
+      ]
+    },
+    "sha256": "d8a3b6b122285c55fe929e7cb0574cc589030a48baec1d7101bc11240c80b625",
+    "evaluation": {
+      "decision": "ACCEPT",
+      "contradiction": false,
+      "observation_events": [
+        8
+      ]
+    }
+  },
+  {
+    "record": {
+      "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+      "trace": {
+        "schema": 1,
+        "fixture": "geo-invalid",
+        "seed": 12,
+        "budget": {
+          "calls": 5,
+          "retries": 0,
+          "tokens": 128,
+          "tool_ms": 2000,
+          "wall_ms": 5000
+        },
+        "provider": "fake",
+        "content": "redacted",
+        "events": [
+          {
+            "calls": 0,
+            "code": "opened",
+            "parent": null,
+            "seq": 1,
+            "stage": "state",
+            "state": "PENDING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "2c55a0d25ac73a403877047f750ec7a934d5c7e0b46fcf454516d1b2299da3c5"
+          },
+          {
+            "calls": 0,
+            "code": "started",
+            "parent": null,
+            "seq": 2,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "eb65143457d7f3f03c0d0fedb9e25c14bdb3ddd30bac8251911a017b3d431365"
+          },
+          {
+            "calls": 0,
+            "code": "begin_plan",
+            "parent": null,
+            "seq": 3,
+            "stage": "runtime",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "8aa5dd269d62552546b2c27d3b79e23980958d4aa073489c5c7186c75e6da096"
+          },
+          {
+            "calls": 1,
+            "code": "decision",
+            "parent": null,
+            "seq": 4,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "a3fdff884ff3d1bc9db4ec2a7ceed3251dabb617b21b3c85dd17a0ccab151aff"
+          },
+          {
+            "calls": 1,
+            "code": "allow_read",
+            "parent": 4,
+            "seq": 5,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "877174677b476e17bf5b1ff53daa1d07010d0eb78553d8bcba7ca1b39fffc1c6"
+          },
+          {
+            "calls": 1,
+            "code": "await_tool",
+            "parent": 5,
+            "seq": 6,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": null,
+            "hash": "eafa73ca5905807a5e30bf069459952e594928d184182774a6043c1df8899969"
+          },
+          {
+            "calls": 2,
+            "code": "dispatch",
+            "parent": 5,
+            "seq": 7,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "a730d672dad8925ab7ecb563cb4db625032439a4d5db646be3e2ebfe23e5d5ca"
+          },
+          {
+            "calls": 2,
+            "code": "valid_observation",
+            "parent": 7,
+            "seq": 8,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "111239d3b644d048e930cc59651df3a51863917e44592218fc2528e8dc33e0ec"
+          },
+          {
+            "calls": 2,
+            "code": "resume",
+            "parent": 8,
+            "seq": 9,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": null,
+            "hash": "6d14f7bc3a2464086e76036a455a0366c745d1d1e06d0431c0c4a2786665593a"
+          },
+          {
+            "calls": 3,
+            "code": "answer",
+            "parent": 8,
+            "seq": 10,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "a3d6f5884bd363d34763590edae51dce9f1a9eb5df1b964195f074e348b02e6a"
+          },
+          {
+            "calls": 3,
+            "code": "evidence_present",
+            "parent": 10,
+            "seq": 11,
+            "stage": "validator",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "e87339ff46763123766bc0df0097f316b65c2dc47b54aa97177af632a1f5fcd6"
+          },
+          {
+            "calls": 3,
+            "code": "complete",
+            "parent": null,
+            "seq": 12,
+            "stage": "state",
+            "state": "SUCCEEDED",
+            "tokens": 8,
+            "tool": null,
+            "hash": "03e61f947c347aec32bd7fdb56124b307c4f1c253ffe312a63e66d21ca750cc2"
+          }
+        ]
+      },
+      "claim": "REJECT",
+      "answer": "REJECT",
+      "observations": [
+        {
+          "offset_mm": 3,
+          "verdict": "FAIL",
+          "report_sha256": "c96c45c6c286e52a79f029bdc0321dadc8842c847b51ef397d19c10d85ba96ab"
+        }
+      ],
+      "effects": [],
+      "reports": [
+        {
+          "offset_mm": 3,
+          "required_mm": 2,
+          "model": "c363c8a1c34ec4bb9ab507aa4ea33578e4d5c3b141685dd8a6392c2bea89bf46",
+          "raw": {
+            "passed": false,
+            "pairs": [
+              {
+                "part_a": "drum",
+                "part_b": "housing",
+                "passed": false,
+                "min_distance_mm": 0.9961946980922936,
+                "max_penetration_mm": 0.0,
+                "signed_clearance_mm": 0.9961946980922936,
+                "overlap_mm3": 0.0,
+                "decided_by": "gpu_bvh"
+              }
+            ],
+            "max_overlap_mm3": 0.0,
+            "min_clearance_mm": 0.9961946980922936,
+            "min_keepout_clr_mm": null,
+            "keepout_clearances": [],
+            "coaxial_results": [],
+            "part_components": {
+              "drum": 1,
+              "housing": 1
+            },
+            "single_component_violations": [],
+            "n_pairs_total": 1,
+            "n_pairs_bvh": 1,
+            "n_pairs_boolean": 0,
+            "wall_ms": 2.968716999021126,
+            "stage_ms": {
+              "load_bvh_ms": 0.012198001059005037,
+              "broadphase_ms": 0.07254800038936082,
+              "narrowphase_bvh_ms": 2.859435000573285,
+              "boolean_overlap_ms": 0.0,
+              "keepouts_ms": 0.0006009995558997616,
+              "coaxiality_ms": 0.0005309993866831064
+            },
+            "device": "cpu"
+          }
+        }
+      ]
+    },
+    "sha256": "5cb01675ab71e42ae9b99e51876c1c5f88dc8f20d9473fdbe236902864fbbeb3",
+    "evaluation": {
+      "decision": "REJECT",
+      "contradiction": false,
+      "observation_events": [
+        8
+      ]
+    }
+  },
+  {
+    "record": {
+      "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+      "trace": {
+        "schema": 1,
+        "fixture": "geo-revise",
+        "seed": 12,
+        "budget": {
+          "calls": 5,
+          "retries": 0,
+          "tokens": 128,
+          "tool_ms": 2000,
+          "wall_ms": 5000
+        },
+        "provider": "fake",
+        "content": "redacted",
+        "events": [
+          {
+            "calls": 0,
+            "code": "opened",
+            "parent": null,
+            "seq": 1,
+            "stage": "state",
+            "state": "PENDING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "fa46aed7c18ae0b446515c35d0041ef53da3763d249af5febb734e9d4d289703"
+          },
+          {
+            "calls": 0,
+            "code": "started",
+            "parent": null,
+            "seq": 2,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "8d4bbd4c56bd73a9b3a380f8e50122fb032b8180115eacc6ff3a6fb5522b5cca"
+          },
+          {
+            "calls": 0,
+            "code": "begin_plan",
+            "parent": null,
+            "seq": 3,
+            "stage": "runtime",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "16fbf29f7c06c7345b25a0d7400593037335d72a3c875202745c7dc242d5d53a"
+          },
+          {
+            "calls": 1,
+            "code": "decision",
+            "parent": null,
+            "seq": 4,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "98061202ab94140b304da7cd068634e262006ab1ecc5a1f9c2b1e3bbd8c10f27"
+          },
+          {
+            "calls": 1,
+            "code": "allow_read",
+            "parent": 4,
+            "seq": 5,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "855ca14c39da2ea34212e2af8cd0ea7fd45f8981212621e57b59b56d509305db"
+          },
+          {
+            "calls": 1,
+            "code": "await_tool",
+            "parent": 5,
+            "seq": 6,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": null,
+            "hash": "fc576861ba219628506cac75bfa58391ef81bcce0e3acce563545fe7f09084c5"
+          },
+          {
+            "calls": 2,
+            "code": "dispatch",
+            "parent": 5,
+            "seq": 7,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "b21a4c5221e9edcbc4bdf73e9609dc85e17a7fb9fa27915a16c283420fb15464"
+          },
+          {
+            "calls": 2,
+            "code": "valid_observation",
+            "parent": 7,
+            "seq": 8,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "dd37667ab8abed650707bb1f2604c8391ada3f793d69703dee5a92713f45ec70"
+          },
+          {
+            "calls": 2,
+            "code": "resume",
+            "parent": 8,
+            "seq": 9,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": null,
+            "hash": "877f8ea2aa56f059367f9f83c0d802439236e420604bb2dff5a240e24722fd8f"
+          },
+          {
+            "calls": 3,
+            "code": "decision",
+            "parent": 8,
+            "seq": 10,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": "geometry.verify",
+            "hash": "dfb4511c36df7d4d5b3a08340ff251b1cac7e064d7a1949658ee1f777ea2c44d"
+          },
+          {
+            "calls": 3,
+            "code": "allow_read",
+            "parent": 10,
+            "seq": 11,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": "geometry.verify",
+            "hash": "dad005b04213eddf94c49a1471df2e1af19852746a4303205425e1d9c1b64935"
+          },
+          {
+            "calls": 3,
+            "code": "await_tool",
+            "parent": 11,
+            "seq": 12,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 8,
+            "tool": null,
+            "hash": "cd86e48b78275474d2919467c63399e261af969d5c23e550636783c5d272dcb4"
+          },
+          {
+            "calls": 4,
+            "code": "dispatch",
+            "parent": 11,
+            "seq": 13,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 8,
+            "tool": "geometry.verify",
+            "hash": "45ef8c039d435b3a7e6e0b56932bbb51fc355e655c09b40a7f7c46b1d737394d"
+          },
+          {
+            "calls": 4,
+            "code": "valid_observation",
+            "parent": 13,
+            "seq": 14,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 8,
+            "tool": "geometry.verify",
+            "hash": "eb90787fcd050719d8f65560b2334e94fc50dd14354de2790edefe29081c6854"
+          },
+          {
+            "calls": 4,
+            "code": "resume",
+            "parent": 14,
+            "seq": 15,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "df914918063c4f70908e6d85ef655bff66814a7cda24a2a9e8ab4b803bd828ed"
+          },
+          {
+            "calls": 5,
+            "code": "answer",
+            "parent": 14,
+            "seq": 16,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 12,
+            "tool": null,
+            "hash": "a341a6ac76334f87e9fbd7e9703102cd1078d24e5a4bc43997dae218189ad4a7"
+          },
+          {
+            "calls": 5,
+            "code": "evidence_present",
+            "parent": 16,
+            "seq": 17,
+            "stage": "validator",
+            "state": "RUNNING",
+            "tokens": 12,
+            "tool": null,
+            "hash": "d39d5d23ecb6c8ce4d9c37a10dfa68a137bc3469efbbc58fc1e796d2dce4102b"
+          },
+          {
+            "calls": 5,
+            "code": "complete",
+            "parent": null,
+            "seq": 18,
+            "stage": "state",
+            "state": "SUCCEEDED",
+            "tokens": 12,
+            "tool": null,
+            "hash": "093dfdc33a5aeb55f83f5b6fd3653cee016d5d45eeeb707153fdda4ef7a8b73b"
+          }
+        ]
+      },
+      "claim": "ACCEPT",
+      "answer": "ACCEPT",
+      "observations": [
+        {
+          "offset_mm": 3,
+          "verdict": "FAIL",
+          "report_sha256": "ae33834bec547f63877f3dcb386afb5de60fb11963d75f48255d2aaf1be50777"
+        },
+        {
+          "offset_mm": 1,
+          "verdict": "PASS",
+          "report_sha256": "5a79e5e4c01aa2118ed194db978efede209aea05740e32d43365e24bf54b72fc"
+        }
+      ],
+      "effects": [],
+      "reports": [
+        {
+          "offset_mm": 3,
+          "required_mm": 2,
+          "model": "c363c8a1c34ec4bb9ab507aa4ea33578e4d5c3b141685dd8a6392c2bea89bf46",
+          "raw": {
+            "passed": false,
+            "pairs": [
+              {
+                "part_a": "drum",
+                "part_b": "housing",
+                "passed": false,
+                "min_distance_mm": 0.9961946980922936,
+                "max_penetration_mm": 0.0,
+                "signed_clearance_mm": 0.9961946980922936,
+                "overlap_mm3": 0.0,
+                "decided_by": "gpu_bvh"
+              }
+            ],
+            "max_overlap_mm3": 0.0,
+            "min_clearance_mm": 0.9961946980922936,
+            "min_keepout_clr_mm": null,
+            "keepout_clearances": [],
+            "coaxial_results": [],
+            "part_components": {
+              "drum": 1,
+              "housing": 1
+            },
+            "single_component_violations": [],
+            "n_pairs_total": 1,
+            "n_pairs_bvh": 1,
+            "n_pairs_boolean": 0,
+            "wall_ms": 2.6505139994696947,
+            "stage_ms": {
+              "load_bvh_ms": 0.007951999577926472,
+              "broadphase_ms": 0.057495999499224126,
+              "narrowphase_bvh_ms": 2.5684709999040933,
+              "boolean_overlap_ms": 0.0,
+              "keepouts_ms": 0.00045100023271515965,
+              "coaxiality_ms": 0.00048100082494784147
+            },
+            "device": "cpu"
+          }
+        },
+        {
+          "offset_mm": 1,
+          "required_mm": 2,
+          "model": "2dada81b783fa2c57aec41caa4e73345580a303206dc5e167c95c396dc55b60e",
+          "raw": {
+            "passed": true,
+            "pairs": [
+              {
+                "part_a": "drum",
+                "part_b": "housing",
+                "passed": true,
+                "min_distance_mm": 2.988584094276881,
+                "max_penetration_mm": 0.0,
+                "signed_clearance_mm": 2.988584094276881,
+                "overlap_mm3": 0.0,
+                "decided_by": "gpu_bvh"
+              }
+            ],
+            "max_overlap_mm3": 0.0,
+            "min_clearance_mm": 2.988584094276881,
+            "min_keepout_clr_mm": null,
+            "keepout_clearances": [],
+            "coaxial_results": [],
+            "part_components": {
+              "drum": 1,
+              "housing": 1
+            },
+            "single_component_violations": [],
+            "n_pairs_total": 1,
+            "n_pairs_bvh": 1,
+            "n_pairs_boolean": 0,
+            "wall_ms": 4.766481000842759,
+            "stage_ms": {
+              "load_bvh_ms": 0.008242001058533788,
+              "broadphase_ms": 0.05325900019670371,
+              "narrowphase_bvh_ms": 4.690509000283782,
+              "boolean_overlap_ms": 0.0,
+              "keepouts_ms": 0.0004509984137257561,
+              "coaxiality_ms": 0.0004309986252337694
+            },
+            "device": "cpu"
+          }
+        }
+      ]
+    },
+    "sha256": "c2ac5e9f712cf198777eeadbb945f59e909222574cedf4470ad645ab4f095b33",
+    "evaluation": {
+      "decision": "ACCEPT",
+      "contradiction": false,
+      "observation_events": [
+        8,
+        14
+      ]
+    }
+  },
+  {
+    "record": {
+      "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+      "trace": {
+        "schema": 1,
+        "fixture": "geo-outage",
+        "seed": 12,
+        "budget": {
+          "calls": 5,
+          "retries": 0,
+          "tokens": 128,
+          "tool_ms": 2000,
+          "wall_ms": 5000
+        },
+        "provider": "fake",
+        "content": "redacted",
+        "events": [
+          {
+            "calls": 0,
+            "code": "opened",
+            "parent": null,
+            "seq": 1,
+            "stage": "state",
+            "state": "PENDING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "146f5254141933bdc738346b95ef1cd43a99fcc53e01f379039fb92acf5dbec2"
+          },
+          {
+            "calls": 0,
+            "code": "started",
+            "parent": null,
+            "seq": 2,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "f37151dd44953739e39620edc4225e9e1a99e492d3c80c9a87ac26076f07a867"
+          },
+          {
+            "calls": 0,
+            "code": "begin_plan",
+            "parent": null,
+            "seq": 3,
+            "stage": "runtime",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "a55dc68fdfb0741144f3f9fec73127f86380c34a7ca7d57903c5e696d92f7069"
+          },
+          {
+            "calls": 1,
+            "code": "decision",
+            "parent": null,
+            "seq": 4,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "c598094b751b26e20926eb2e1cb83a85e41d160d9f93fb355817511b5c44bbaa"
+          },
+          {
+            "calls": 1,
+            "code": "allow_read",
+            "parent": 4,
+            "seq": 5,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "2c42afaf9e0edc892a21c94f825e96e1aa68181185fc9d3fc171356b38056e56"
+          },
+          {
+            "calls": 1,
+            "code": "await_tool",
+            "parent": 5,
+            "seq": 6,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": null,
+            "hash": "fa60b23f1586726d13a257fd1d6b7ade64af80ca3a43b6f427faf6723f98878d"
+          },
+          {
+            "calls": 2,
+            "code": "dispatch",
+            "parent": 5,
+            "seq": 7,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "ca1e7a36f780d5deabfc400f5a97eb1d5a2a06cc9df391c35762497f81c720be"
+          },
+          {
+            "calls": 2,
+            "code": "valid_observation",
+            "parent": 7,
+            "seq": 8,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "f305a124f88bffce00f43174fcea2d4408437eb2c32e0df79579510daa08b765"
+          },
+          {
+            "calls": 2,
+            "code": "resume",
+            "parent": 8,
+            "seq": 9,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": null,
+            "hash": "c574f203d6b8eb6b85e07d550da6b68fcf24b80f042183613811558bcbfcf9cf"
+          },
+          {
+            "calls": 3,
+            "code": "answer",
+            "parent": 8,
+            "seq": 10,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "0ae5dc5b669bfe9c16677f879af571cda318475090ff921d422aa887a5d5fd00"
+          },
+          {
+            "calls": 3,
+            "code": "evidence_present",
+            "parent": 10,
+            "seq": 11,
+            "stage": "validator",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "07a5733407e5f6a8b694286769289f4faaecdb792196419aab30a17eead6559d"
+          },
+          {
+            "calls": 3,
+            "code": "complete",
+            "parent": null,
+            "seq": 12,
+            "stage": "state",
+            "state": "SUCCEEDED",
+            "tokens": 8,
+            "tool": null,
+            "hash": "c0db8cd779dfa547f715ef160e1883d25333d869414316c0254034efb1637ef5"
+          }
+        ]
+      },
+      "claim": "HOLD",
+      "answer": "HOLD",
+      "observations": [
+        {
+          "offset_mm": 1,
+          "verdict": "ERROR",
+          "report_sha256": "d47132111c6242d49f31a6c3cf727caf9097e18b8b2b9ca95e857c22be4e7e06"
+        }
+      ],
+      "effects": [],
+      "reports": [
+        {
+          "offset_mm": 1,
+          "error": "RuntimeError"
+        }
+      ]
+    },
+    "sha256": "d3904179c6c5daa931f96d5149bfdcdd7b720ef3d3ffad6a3ee047688a6af8f1",
+    "evaluation": {
+      "decision": "HOLD",
+      "contradiction": false,
+      "observation_events": [
+        8
+      ]
+    }
+  },
+  {
+    "record": {
+      "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+      "trace": {
+        "schema": 1,
+        "fixture": "geo-contradiction",
+        "seed": 12,
+        "budget": {
+          "calls": 5,
+          "retries": 0,
+          "tokens": 128,
+          "tool_ms": 2000,
+          "wall_ms": 5000
+        },
+        "provider": "fake",
+        "content": "redacted",
+        "events": [
+          {
+            "calls": 0,
+            "code": "opened",
+            "parent": null,
+            "seq": 1,
+            "stage": "state",
+            "state": "PENDING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "27eeac83bf422a8472078d9fa46ea25d97a5bea15a011bb83dd6191a0eebc474"
+          },
+          {
+            "calls": 0,
+            "code": "started",
+            "parent": null,
+            "seq": 2,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "f6865032d83627ca6acca7ec663d5dbefcc34fe541008c07b1952fef23a3f9f7"
+          },
+          {
+            "calls": 0,
+            "code": "begin_plan",
+            "parent": null,
+            "seq": 3,
+            "stage": "runtime",
+            "state": "RUNNING",
+            "tokens": 0,
+            "tool": null,
+            "hash": "f150eab7892a5759592aa07dfbb5235bd407930775fe23616d3b6a594508f259"
+          },
+          {
+            "calls": 1,
+            "code": "decision",
+            "parent": null,
+            "seq": 4,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "c96be879893fd8e383f1e19144dcca4307f20a3c4d13b267c4f47b3f617e645f"
+          },
+          {
+            "calls": 1,
+            "code": "allow_read",
+            "parent": 4,
+            "seq": 5,
+            "stage": "policy",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "8fc2d605919ffb7b841155bea820a61df6f9bb9f6017b138b0fbe64c8baa0670"
+          },
+          {
+            "calls": 1,
+            "code": "await_tool",
+            "parent": 5,
+            "seq": 6,
+            "stage": "state",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": null,
+            "hash": "4b3b59a03a50f074f67b63f93e9e32a8c18106a9b7d0a0786bb02f4703fb574f"
+          },
+          {
+            "calls": 2,
+            "code": "dispatch",
+            "parent": 5,
+            "seq": 7,
+            "stage": "tool",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "4788c8d4bb454d730677ce6a72939795795b3ed6560839e1578688ddf078732d"
+          },
+          {
+            "calls": 2,
+            "code": "valid_observation",
+            "parent": 7,
+            "seq": 8,
+            "stage": "validator",
+            "state": "WAITING_TOOL",
+            "tokens": 4,
+            "tool": "geometry.verify",
+            "hash": "3cff96d04614b2a0d55baf6515fda419cb8f2cace863a2006856a537bf33ffe0"
+          },
+          {
+            "calls": 2,
+            "code": "resume",
+            "parent": 8,
+            "seq": 9,
+            "stage": "state",
+            "state": "RUNNING",
+            "tokens": 4,
+            "tool": null,
+            "hash": "ba3de7ca9672a691af27e325a33ac0dcb90f14c7d68e61d4193b004c5233d86b"
+          },
+          {
+            "calls": 3,
+            "code": "answer",
+            "parent": 8,
+            "seq": 10,
+            "stage": "model",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "11c618192eb6ca6dc32b15c703f3176ff3d7122336219c46e8f3caadab41c9fb"
+          },
+          {
+            "calls": 3,
+            "code": "no_evidence",
+            "parent": 10,
+            "seq": 11,
+            "stage": "validator",
+            "state": "RUNNING",
+            "tokens": 8,
+            "tool": null,
+            "hash": "93210af29e73feafb8c7ce9bb6a0aebbd31738031d9a4764bed92a7734f82042"
+          },
+          {
+            "calls": 3,
+            "code": "missing_evidence",
+            "parent": 11,
+            "seq": 12,
+            "stage": "state",
+            "state": "FAILED",
+            "tokens": 8,
+            "tool": null,
+            "hash": "9395a7e682f2b65a9eece5db62e76886c59ac402c892b3a571fd7cf0cb2e808c"
+          }
+        ]
+      },
+      "claim": "ACCEPT",
+      "answer": null,
+      "observations": [
+        {
+          "offset_mm": 3,
+          "verdict": "FAIL",
+          "report_sha256": "532d7ce4ef893e4adc3a808bacefdbf7f0f5820a883f6b3e18b316e451838d81"
+        }
+      ],
+      "effects": [],
+      "reports": [
+        {
+          "offset_mm": 3,
+          "required_mm": 2,
+          "model": "c363c8a1c34ec4bb9ab507aa4ea33578e4d5c3b141685dd8a6392c2bea89bf46",
+          "raw": {
+            "passed": false,
+            "pairs": [
+              {
+                "part_a": "drum",
+                "part_b": "housing",
+                "passed": false,
+                "min_distance_mm": 0.9961946980922936,
+                "max_penetration_mm": 0.0,
+                "signed_clearance_mm": 0.9961946980922936,
+                "overlap_mm3": 0.0,
+                "decided_by": "gpu_bvh"
+              }
+            ],
+            "max_overlap_mm3": 0.0,
+            "min_clearance_mm": 0.9961946980922936,
+            "min_keepout_clr_mm": null,
+            "keepout_clearances": [],
+            "coaxial_results": [],
+            "part_components": {
+              "drum": 1,
+              "housing": 1
+            },
+            "single_component_violations": [],
+            "n_pairs_total": 1,
+            "n_pairs_bvh": 1,
+            "n_pairs_boolean": 0,
+            "wall_ms": 2.8249330007383833,
+            "stage_ms": {
+              "load_bvh_ms": 0.008273000275949016,
+              "broadphase_ms": 0.08753000111028086,
+              "narrowphase_bvh_ms": 2.715749998969841,
+              "boolean_overlap_ms": 0.0,
+              "keepouts_ms": 0.00034000004234258085,
+              "coaxiality_ms": 0.00037999961932655424
+            },
+            "device": "cpu"
+          }
+        }
+      ]
+    },
+    "sha256": "52c80ac41e3c6d392a6bafa951b01a0c0b65dd06d4fb07289ee507f523d9bf22",
+    "evaluation": {
+      "decision": "BLOCKED",
+      "contradiction": true,
+      "observation_events": [
+        8
+      ]
+    }
+  }
+]

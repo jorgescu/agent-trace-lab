@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import dataclass
 
+from .contracts import DrumOffset, DrumResult
 from .contracts import Empty, File, Files, Finding, Query, Receipt, Slot, Slots
 
 
@@ -12,6 +13,7 @@ class Tool:
 
 
 REGISTRY = {
+    "geometry.verify": Tool("read", DrumOffset, DrumResult),
     "corpus.read": Tool("read", Query, Finding),
     "calendar.list": Tool("read", Empty, Slots),
     "calendar.reserve": Tool("write", Slot, Receipt),
@@ -19,6 +21,7 @@ REGISTRY = {
     "file.label": Tool("write", File, Receipt),
 }
 GRANTS = {
+    "geometry": frozenset({("geometry.verify", "read")}),
     "corpus": frozenset({("corpus.read", "read")}),
     "calendar": frozenset({("calendar.list", "read"), ("calendar.reserve", "write")}),
     "files": frozenset({("file.list", "read"), ("file.label", "write")}),
@@ -53,6 +56,15 @@ def seen_target(name, args, observations):
 
 
 def supported(task, answer, observations):
+    if task == "geometry":
+        if not observations or not isinstance(observations[-1], DrumResult):
+            return False
+        return (
+            answer
+            == {"PASS": "ACCEPT", "FAIL": "REJECT", "ERROR": "HOLD"}[
+                observations[-1].verdict
+            ]
+        )
     # A final recommendation must have a suitable source. Its correctness is judged independently.
     if task == "corpus":
         return answer in {"D7", "D14"} and any(

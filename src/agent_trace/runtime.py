@@ -37,9 +37,9 @@ class Executor:
     def __init__(self, store, case: Case, seed: int, provider=None, world=None):
         if type(seed) is not int or not 0 <= seed <= 65535:
             raise ValueError("Seed must be an unsigned 16-bit integer")
-        from .catalog import cases
+        from .catalog import cases, experiments
 
-        if case.id not in cases():
+        if case.id not in (cases() | experiments()):
             raise ValueError("Unknown fixture")
         self.store = store
         self.case = case
@@ -190,7 +190,11 @@ class Executor:
             with self.telemetry.span("chat"):
                 raw = await self.bounded(
                     lambda attempt=attempt: self.provider.propose(
-                        self.case, self.observations, attempt
+                        self.case,
+                        [o.model_copy(deep=True) for o in self.observations]
+                        if self.case.task == "geometry"
+                        else self.observations,
+                        attempt,
                     )
                 )
             try:
