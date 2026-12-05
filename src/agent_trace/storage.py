@@ -8,7 +8,14 @@ import uuid
 from .contracts import TERMINAL, TRANSITIONS, State
 
 TOOLS = frozenset(
-    {"corpus.read", "calendar.list", "calendar.reserve", "file.list", "file.label"}
+    {
+        "geometry.verify",
+        "corpus.read",
+        "calendar.list",
+        "calendar.reserve",
+        "file.list",
+        "file.label",
+    }
 )
 CODES = {
     "state": {
@@ -201,7 +208,7 @@ def checked_event(ev):
 
 
 def verify(doc):
-    from .catalog import cases
+    from .catalog import cases, experiments
     from .contracts import Budget
 
     if (
@@ -216,7 +223,7 @@ def verify(doc):
         raise ValueError("Unknown trace contract")
     if (
         not isinstance(doc["fixture"], str)
-        or doc["fixture"] not in cases()
+        or doc["fixture"] not in (cases() | experiments())
         or type(doc["seed"]) is not int
         or not 0 <= doc["seed"] < 65536
     ):

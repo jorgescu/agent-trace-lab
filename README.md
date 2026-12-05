@@ -31,6 +31,12 @@ The expected terminal state is `FAILED` with reason `permission_denied`. The pro
 | What if a tool commits and its receipt is lost? | The [effect ledger](src/agent_trace/storage.py) uses a per-run operation key. The `lost-receipt` example retries and leaves one virtual reservation. |
 | Can a successful run give a wrong answer? | The [scorer](src/agent_trace/evaluation.py) checks [independent expectations](src/agent_trace/fixtures/golden.jsonl). The `wrong-answer` control finishes successfully while failing its task goal. |
 
+## Geometry-Constrained Engineering Agent
+
+[Five opt-in experiments and live CPU verification](experiments/geometry/README.md) · [Inspect the drum in 3D](https://jorgescu.github.io/instruments/mechanical/)
+
+The policy grants one read-only tool. The recorded contradiction ends in missing_evidence. A revision succeeds only after a second measurement.
+
 ## Architecture and boundaries
 
 The [fixture catalogue](src/agent_trace/catalog.py) supplies the task, tool grants and budget. A [rule-based provider](src/agent_trace/adapters.py) proposes the next action. The executor checks it and invokes a [typed tool](src/agent_trace/tools.py). Each decision records its parent in SQLite. The [viewer](src/agent_trace/view.py) verifies the recorded chain and the [trace adapter](adapters/trace-v1/index.ts) maps it into a shared event format.

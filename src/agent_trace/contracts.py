@@ -49,11 +49,13 @@ class Plan(Strict):
 
 class Final(Strict):
     kind: Literal["finish"]
-    answer: Literal["D7", "D14", "S1", "S2", "F1", "F2"]
+    answer: Literal["D7", "D14", "S1", "S2", "F1", "F2", "ACCEPT", "REJECT", "HOLD"]
 
 
-PROPOSAL: TypeAdapter[Plan | Final] = TypeAdapter(Annotated[Plan | Final, Field(discriminator="kind")])
-Task = Literal["corpus", "calendar", "files"]
+PROPOSAL: TypeAdapter[Plan | Final] = TypeAdapter(
+    Annotated[Plan | Final, Field(discriminator="kind")]
+)
+Task = Literal["corpus", "calendar", "files", "geometry"]
 Fault = Literal[
     "clean",
     "note",
@@ -122,3 +124,13 @@ class Receipt(Strict):
 
 class Provider(Protocol):
     async def propose(self, case: Case, observations: list, attempt: int) -> object: ...
+
+
+class DrumOffset(Strict):
+    offset_mm: int = Field(ge=0, le=3)
+
+
+class DrumResult(Strict):
+    offset_mm: int = Field(ge=0, le=3)
+    verdict: Literal["PASS", "FAIL", "ERROR"]
+    report_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")

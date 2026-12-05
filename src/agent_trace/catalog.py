@@ -14,3 +14,19 @@ def cases() -> dict[str, Case]:
     if len({r.id for r in rows}) != len(rows):
         raise ValueError("Duplicate fixture ID")
     return {r.id: r for r in rows}
+
+
+def experiments() -> dict[str, Case]:
+    """Opt-in cases. Keep the golden suite and default viewer unchanged."""
+    from .contracts import Budget
+
+    return {
+        "geo-" + k: Case(
+            id="geo-" + k,
+            title=k,
+            task="geometry",
+            fault="clean",
+            budget=Budget(calls=5, retries=0, wall_ms=5000, tool_ms=2000),
+        )
+        for k in ("valid", "invalid", "revise", "outage", "contradiction")
+    }

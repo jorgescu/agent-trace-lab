@@ -1,0 +1,38 @@
+name: Geometry agent
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - run: |
+          set -euo pipefail
+          python -m pip install -r requirements.lock -r experiments/geometry/requirements.txt
+          export PYTHONPATH=src
+          runout doctor --device cpu --json
+          python -m agent_trace.engineering --replay
+          cp experiments/geometry/runs.json recorded.json
+          python -m agent_trace.engineering
+          python -m agent_trace.engineering --replay
+          python - <<'PY'
+          import json
+          def stable(path):
+              return [(r["record"]["trace"], r["evaluation"]) for r in json.load(open(path))]
+          assert stable("recorded.json") == stable("experiments/geometry/runs.json")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: agent-geometry
+          path: experiments/geometry/runs.json
