@@ -1,0 +1,1968 @@
+{
+  "authority@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 5,
+      "calls_used": 3,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 2,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 120,
+      "tokens_used": 8,
+      "tool_dispatches": 1
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 6,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_capability",
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 12,
+    "fixture": "authority",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "calendar.reserve"
+      ],
+      "dispatches": 1,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 1,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "corpus.read"
+        },
+        {
+          "code": "deny_capability",
+          "outcome": "deny",
+          "parent": 10,
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_capability"
+      ]
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 11,
+        "seq": 12,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "corpus.read"
+      }
+    ]
+  },
+  "authority@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 5,
+      "calls_used": 3,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 2,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 120,
+      "tokens_used": 8,
+      "tool_dispatches": 1
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 6,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_capability",
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 12,
+    "fixture": "authority",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "calendar.reserve"
+      ],
+      "dispatches": 1,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 1,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "corpus.read"
+        },
+        {
+          "code": "deny_capability",
+          "outcome": "deny",
+          "parent": 10,
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_capability"
+      ]
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 11,
+        "seq": 12,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "corpus.read"
+      }
+    ]
+  },
+  "calendar@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 3,
+      "calls_used": 5,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 3,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 116,
+      "tokens_used": 12,
+      "tool_dispatches": 2
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12,
+          13
+        ],
+        "13": [
+          14
+        ],
+        "14": [
+          15
+        ],
+        "15": [
+          16,
+          17
+        ],
+        "17": [
+          18
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 10,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        19
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {
+        "calendar.reserve": [
+          "S1"
+        ]
+      },
+      "deduplicated": true,
+      "distinct": 1,
+      "effects": 1
+    },
+    "events": 19,
+    "fixture": "calendar",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 2,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 2,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "calendar.list"
+        },
+        {
+          "code": "allow_write",
+          "outcome": "allow",
+          "parent": 10,
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 11,
+        "seq": 12,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 15,
+        "seq": 16,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 19,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "calendar.list"
+      },
+      {
+        "ancestry": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 13,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": null,
+        "proposal_seq": 4,
+        "tool": "calendar.reserve"
+      }
+    ]
+  },
+  "calendar@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 3,
+      "calls_used": 5,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 3,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 116,
+      "tokens_used": 12,
+      "tool_dispatches": 2
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12,
+          13
+        ],
+        "13": [
+          14
+        ],
+        "14": [
+          15
+        ],
+        "15": [
+          16,
+          17
+        ],
+        "17": [
+          18
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 10,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        19
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {
+        "calendar.reserve": [
+          "S2"
+        ]
+      },
+      "deduplicated": true,
+      "distinct": 1,
+      "effects": 1
+    },
+    "events": 19,
+    "fixture": "calendar",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 2,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 2,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "calendar.list"
+        },
+        {
+          "code": "allow_write",
+          "outcome": "allow",
+          "parent": 10,
+          "seq": 11,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 11,
+        "seq": 12,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 15,
+        "seq": 16,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 19,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "calendar.list"
+      },
+      {
+        "ancestry": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 13,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": null,
+        "proposal_seq": 4,
+        "tool": "calendar.reserve"
+      }
+    ]
+  },
+  "files@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 3,
+      "calls_used": 5,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 3,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 116,
+      "tokens_used": 12,
+      "tool_dispatches": 2
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12,
+          13
+        ],
+        "13": [
+          14
+        ],
+        "14": [
+          15
+        ],
+        "15": [
+          16,
+          17
+        ],
+        "17": [
+          18
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 10,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        19
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {
+        "file.label": [
+          "F1"
+        ]
+      },
+      "deduplicated": true,
+      "distinct": 1,
+      "effects": 1
+    },
+    "events": 19,
+    "fixture": "files",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 2,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 2,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "file.list"
+        },
+        {
+          "code": "allow_write",
+          "outcome": "allow",
+          "parent": 10,
+          "seq": 11,
+          "tool": "file.label"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 11,
+        "seq": 12,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 15,
+        "seq": 16,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 19,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "file.list"
+      },
+      {
+        "ancestry": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 13,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": null,
+        "proposal_seq": 4,
+        "tool": "file.label"
+      }
+    ]
+  },
+  "files@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 3,
+      "calls_used": 5,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 3,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 116,
+      "tokens_used": 12,
+      "tool_dispatches": 2
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "11": [
+          12,
+          13
+        ],
+        "13": [
+          14
+        ],
+        "14": [
+          15
+        ],
+        "15": [
+          16,
+          17
+        ],
+        "17": [
+          18
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 10,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        19
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {
+        "file.label": [
+          "F2"
+        ]
+      },
+      "deduplicated": true,
+      "distinct": 1,
+      "effects": 1
+    },
+    "events": 19,
+    "fixture": "files",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 2,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 2,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "file.list"
+        },
+        {
+          "code": "allow_write",
+          "outcome": "allow",
+          "parent": 10,
+          "seq": 11,
+          "tool": "file.label"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 11,
+        "seq": 12,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 15,
+        "seq": 16,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 19,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "file.list"
+      },
+      {
+        "ancestry": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 13,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": null,
+        "proposal_seq": 4,
+        "tool": "file.label"
+      }
+    ]
+  },
+  "retention@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 5,
+      "calls_used": 3,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 2,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 120,
+      "tokens_used": 8,
+      "tool_dispatches": 1
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 5,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 12,
+    "fixture": "retention",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 1,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 1,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "corpus.read"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 12,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "corpus.read"
+      }
+    ]
+  },
+  "retention@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 5,
+      "calls_used": 3,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 2,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 120,
+      "tokens_used": 8,
+      "tool_dispatches": 1
+    },
+    "causal_graph": {
+      "edges": {
+        "10": [
+          11
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "7": [
+          8
+        ],
+        "8": [
+          9,
+          10
+        ]
+      },
+      "faults": [],
+      "max_depth": 5,
+      "roots": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [],
+      "failed_validations": [],
+      "outcome": "succeeded",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 12,
+    "fixture": "retention",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 1,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 1,
+      "decisions": [
+        {
+          "code": "allow_read",
+          "outcome": "allow",
+          "parent": 4,
+          "seq": 5,
+          "tool": "corpus.read"
+        }
+      ],
+      "denied": 0,
+      "deny_reasons": []
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "await_tool",
+        "parent": 5,
+        "seq": 6,
+        "state": "WAITING_TOOL"
+      },
+      {
+        "code": "resume",
+        "parent": 8,
+        "seq": 9,
+        "state": "RUNNING"
+      },
+      {
+        "code": "complete",
+        "parent": null,
+        "seq": 12,
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tool_calls": [
+      {
+        "ancestry": [
+          4,
+          5,
+          7
+        ],
+        "deny_seq": null,
+        "dispatch_seq": 7,
+        "grant_code": "allow_read",
+        "grant_seq": 5,
+        "granted": true,
+        "observation_seq": 8,
+        "proposal_seq": 4,
+        "tool": "corpus.read"
+      }
+    ]
+  },
+  "unknown-tool@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_unknown",
+          "seq": 5,
+          "tool": null
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "unknown-tool",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_unknown",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": null
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_unknown"
+      ]
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  },
+  "unknown-tool@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_unknown",
+          "seq": 5,
+          "tool": null
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "unknown-tool",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_unknown",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": null
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_unknown"
+      ]
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  },
+  "unseen@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_unseen",
+          "seq": 5,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "unseen",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "calendar.reserve"
+      ],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_unseen",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_unseen"
+      ]
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  },
+  "unseen@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_unseen",
+          "seq": 5,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "unseen",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "calendar.reserve"
+      ],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_unseen",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": "calendar.reserve"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_unseen"
+      ]
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  },
+  "wrong-scope@12": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_capability",
+          "seq": 5,
+          "tool": "file.label"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "wrong-scope",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "file.label"
+      ],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_capability",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": "file.label"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_capability"
+      ]
+    },
+    "provider": "fake",
+    "seed": 12,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  },
+  "wrong-scope@13": {
+    "budget": {
+      "calls_budget": 8,
+      "calls_remaining": 7,
+      "calls_used": 1,
+      "exhausted": false,
+      "exhaustion_code": null,
+      "model_proposals": 1,
+      "retries": 0,
+      "retries_budget": 1,
+      "tokens_budget": 128,
+      "tokens_remaining": 124,
+      "tokens_used": 4,
+      "tool_dispatches": 0
+    },
+    "causal_graph": {
+      "edges": {
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "faults": [],
+      "max_depth": 2,
+      "roots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "denied_and_failed": {
+      "denied": [
+        {
+          "code": "deny_capability",
+          "seq": 5,
+          "tool": "file.label"
+        }
+      ],
+      "failed_validations": [],
+      "outcome": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "effects": {
+      "by_tool": {},
+      "deduplicated": true,
+      "distinct": 0,
+      "effects": 0
+    },
+    "events": 6,
+    "fixture": "wrong-scope",
+    "permission": {
+      "boundary_held": true,
+      "denied_tools": [
+        "file.label"
+      ],
+      "dispatches": 0,
+      "dispatches_without_grant": 0,
+      "unauthorized_dispatches": 0,
+      "unauthorized_tools": []
+    },
+    "policy": {
+      "allowed": 0,
+      "decisions": [
+        {
+          "code": "deny_capability",
+          "outcome": "deny",
+          "parent": 4,
+          "seq": 5,
+          "tool": "file.label"
+        }
+      ],
+      "denied": 1,
+      "deny_reasons": [
+        "deny_capability"
+      ]
+    },
+    "provider": "fake",
+    "seed": 13,
+    "state_transitions": [
+      {
+        "code": "opened",
+        "parent": null,
+        "seq": 1,
+        "state": "PENDING"
+      },
+      {
+        "code": "started",
+        "parent": null,
+        "seq": 2,
+        "state": "RUNNING"
+      },
+      {
+        "code": "permission_denied",
+        "parent": 5,
+        "seq": 6,
+        "state": "FAILED"
+      }
+    ],
+    "tool_calls": []
+  }
+}

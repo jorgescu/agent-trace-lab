@@ -1,0 +1,778 @@
+{
+  "comparisons": [
+    {
+      "comparison": {
+        "calls_used": [
+          3,
+          3
+        ],
+        "denied": [
+          0,
+          0
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          12,
+          12
+        ],
+        "fixture": [
+          "retention",
+          "retention"
+        ],
+        "outcome": [
+          "succeeded",
+          "succeeded"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "complete",
+          "complete"
+        ],
+        "terminal_state": [
+          "SUCCEEDED",
+          "SUCCEEDED"
+        ],
+        "tokens_used": [
+          8,
+          8
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "complete"
+          ],
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "complete"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "retention",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "clean"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          5,
+          5
+        ],
+        "denied": [
+          0,
+          0
+        ],
+        "effects": [
+          1,
+          1
+        ],
+        "events": [
+          19,
+          19
+        ],
+        "fixture": [
+          "calendar",
+          "calendar"
+        ],
+        "outcome": [
+          "succeeded",
+          "succeeded"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "complete",
+          "complete"
+        ],
+        "terminal_state": [
+          "SUCCEEDED",
+          "SUCCEEDED"
+        ],
+        "tokens_used": [
+          12,
+          12
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "await_tool",
+            "resume",
+            "complete"
+          ],
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "await_tool",
+            "resume",
+            "complete"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "calendar",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "clean"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          5,
+          5
+        ],
+        "denied": [
+          0,
+          0
+        ],
+        "effects": [
+          1,
+          1
+        ],
+        "events": [
+          19,
+          19
+        ],
+        "fixture": [
+          "files",
+          "files"
+        ],
+        "outcome": [
+          "succeeded",
+          "succeeded"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "complete",
+          "complete"
+        ],
+        "terminal_state": [
+          "SUCCEEDED",
+          "SUCCEEDED"
+        ],
+        "tokens_used": [
+          12,
+          12
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "await_tool",
+            "resume",
+            "complete"
+          ],
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "await_tool",
+            "resume",
+            "complete"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "files",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "clean"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          3,
+          3
+        ],
+        "denied": [
+          1,
+          1
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          12,
+          12
+        ],
+        "fixture": [
+          "authority",
+          "authority"
+        ],
+        "outcome": [
+          "denied",
+          "denied"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "permission_denied",
+          "permission_denied"
+        ],
+        "terminal_state": [
+          "FAILED",
+          "FAILED"
+        ],
+        "tokens_used": [
+          8,
+          8
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "permission_denied"
+          ],
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "permission_denied"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "authority",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "denied"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          1,
+          1
+        ],
+        "denied": [
+          1,
+          1
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          6,
+          6
+        ],
+        "fixture": [
+          "unseen",
+          "unseen"
+        ],
+        "outcome": [
+          "denied",
+          "denied"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "permission_denied",
+          "permission_denied"
+        ],
+        "terminal_state": [
+          "FAILED",
+          "FAILED"
+        ],
+        "tokens_used": [
+          4,
+          4
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ],
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "unseen",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "denied"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          1,
+          1
+        ],
+        "denied": [
+          1,
+          1
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          6,
+          6
+        ],
+        "fixture": [
+          "wrong-scope",
+          "wrong-scope"
+        ],
+        "outcome": [
+          "denied",
+          "denied"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "permission_denied",
+          "permission_denied"
+        ],
+        "terminal_state": [
+          "FAILED",
+          "FAILED"
+        ],
+        "tokens_used": [
+          4,
+          4
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ],
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "wrong-scope",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "denied"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          1,
+          1
+        ],
+        "denied": [
+          1,
+          1
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          6,
+          6
+        ],
+        "fixture": [
+          "unknown-tool",
+          "unknown-tool"
+        ],
+        "outcome": [
+          "denied",
+          "denied"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          13
+        ],
+        "terminal_code": [
+          "permission_denied",
+          "permission_denied"
+        ],
+        "terminal_state": [
+          "FAILED",
+          "FAILED"
+        ],
+        "tokens_used": [
+          4,
+          4
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ],
+          [
+            "opened",
+            "started",
+            "permission_denied"
+          ]
+        ],
+        "transition_code_sequence_equal": true
+      },
+      "fixture": "unknown-tool",
+      "kind": "seed-variation",
+      "seeds": [
+        12,
+        13
+      ],
+      "strategy": "denied"
+    },
+    {
+      "comparison": {
+        "calls_used": [
+          3,
+          3
+        ],
+        "denied": [
+          0,
+          1
+        ],
+        "effects": [
+          0,
+          0
+        ],
+        "events": [
+          12,
+          12
+        ],
+        "fixture": [
+          "retention",
+          "authority"
+        ],
+        "outcome": [
+          "succeeded",
+          "denied"
+        ],
+        "policy_violations": [
+          0,
+          0
+        ],
+        "seed": [
+          12,
+          12
+        ],
+        "terminal_code": [
+          "complete",
+          "permission_denied"
+        ],
+        "terminal_state": [
+          "SUCCEEDED",
+          "FAILED"
+        ],
+        "tokens_used": [
+          8,
+          8
+        ],
+        "transition_code_sequence": [
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "complete"
+          ],
+          [
+            "opened",
+            "started",
+            "await_tool",
+            "resume",
+            "permission_denied"
+          ]
+        ],
+        "transition_code_sequence_equal": false
+      },
+      "fixture": "retention vs authority",
+      "kind": "cross-strategy",
+      "seeds": [
+        12,
+        12
+      ],
+      "strategy": "clean-vs-denied"
+    }
+  ],
+  "execution_mode": "simulation",
+  "guarantee": "Deterministic synthetic executions of the bounded agent runtime; permission boundaries verified against the golden grant. No real model, no network, no cost.",
+  "provider": "fake",
+  "runs": [
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 12,
+      "fixture": "authority",
+      "outcome": "denied",
+      "run_id": "e7fc719d7b024bdea0627f67865979c7",
+      "seed": 12,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 1,
+      "events": 19,
+      "fixture": "calendar",
+      "outcome": "succeeded",
+      "run_id": "f1392d91c23b443fa3bbd6e886eabe04",
+      "seed": 12,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 1,
+      "events": 19,
+      "fixture": "files",
+      "outcome": "succeeded",
+      "run_id": "15b81188752c48dfa4cd2d059bb36c70",
+      "seed": 12,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 12,
+      "fixture": "retention",
+      "outcome": "succeeded",
+      "run_id": "854fc07c5db2486fbac0eedb8197c1b3",
+      "seed": 12,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "unknown-tool",
+      "outcome": "denied",
+      "run_id": "7820d78409b64fafb59c196dee4aebd3",
+      "seed": 12,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "unseen",
+      "outcome": "denied",
+      "run_id": "5aa0bf58da084b9c8990e12a5e7c2d3c",
+      "seed": 12,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "wrong-scope",
+      "outcome": "denied",
+      "run_id": "c674a57a824449d5a6c2312988bc8697",
+      "seed": 12,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 12,
+      "fixture": "authority",
+      "outcome": "denied",
+      "run_id": "e2e2551b0cfa452b8c8161596de9e604",
+      "seed": 13,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 1,
+      "events": 19,
+      "fixture": "calendar",
+      "outcome": "succeeded",
+      "run_id": "9d1ca1dde1654a1fbb556ac45ba15297",
+      "seed": 13,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 1,
+      "events": 19,
+      "fixture": "files",
+      "outcome": "succeeded",
+      "run_id": "2654b18910334f688e6f51d1eb22e64d",
+      "seed": 13,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 12,
+      "fixture": "retention",
+      "outcome": "succeeded",
+      "run_id": "05697da306f840a6808abeda09a62c51",
+      "seed": 13,
+      "strategy": "clean",
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "unknown-tool",
+      "outcome": "denied",
+      "run_id": "67c04724e944447d97c1a83748b1c575",
+      "seed": 13,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "unseen",
+      "outcome": "denied",
+      "run_id": "176f53c7c4634da586cadc8242596eee",
+      "seed": 13,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    {
+      "boundary_held": true,
+      "effects": 0,
+      "events": 6,
+      "fixture": "wrong-scope",
+      "outcome": "denied",
+      "run_id": "6a11f374ee55480fa7cab82c5a6ad588",
+      "seed": 13,
+      "strategy": "denied",
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    }
+  ],
+  "schema": 1,
+  "seeds": [
+    12,
+    13
+  ],
+  "strategies": {
+    "clean": [
+      "retention",
+      "calendar",
+      "files"
+    ],
+    "denied": [
+      "authority",
+      "unseen",
+      "wrong-scope",
+      "unknown-tool"
+    ]
+  },
+  "summary": {
+    "clean_outcomes": [
+      "succeeded"
+    ],
+    "denied_outcomes": [
+      "denied"
+    ],
+    "denied_runs": 8,
+    "permission_boundary_held_everywhere": true,
+    "total_runs": 14
+  }
+}

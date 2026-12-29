@@ -1,0 +1,57 @@
+/* Observatory addendum — extends the Inspectable Systems design system from
+   web/app.css (which is embedded verbatim, unmodified) with the panel
+   primitives this observatory needs. Only new classes; no existing rule is
+   overridden. Tokens (--ink, --muted, --line, --purple, --green, --red) come
+   from app.css :root. */
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:600 .76rem/1.5 ui-monospace,monospace;border:1px solid #c9c0da;border-radius:12px;background:#efeaf7;color:#504274;padding:3px 10px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.chip.ok{color:#165c50;background:#e4f2e9;border-color:#accac0}
+.chip.bad{color:#823d1f;background:#fbecdf;border-color:#e6c3a8}
+.chip.idle{color:#5a5c70;background:#f1f0f5;border-color:#dcdbe4}
+.tag.ok{color:#165c50;background:#e4f2e9;border-color:#accac0}
+.tag.bad{color:#823d1f;background:#fbecdf;border-color:#e6c3a8}
+
+.panelgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.panel{border:1px solid var(--line);border-radius:8px;background:#faf9fc;padding:11px 13px;min-width:0}
+.panel h3{font-size:.95rem;margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:.82rem;margin-top:6px}
+
+.meter{margin-top:9px}
+.meter>span{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+.meter>span b{color:var(--ink);font:650 .86rem/1.4 ui-monospace,monospace}
+.meterbar{height:9px;border:1px solid #dbd8e6;border-radius:99px;background:#fff;overflow:hidden;margin-top:4px}
+.meterfill{height:100%;background:#7160ad;border-radius:99px}
+.meterfill.warn{background:#b8763c}
+.meterfill.full{background:var(--red)}
+
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ecebf1;font-size:.87rem}
+.kv:last-child{border-bottom:0}
+.kv>span:first-child{color:var(--muted)}
+.kv>span:last-child{font:650 .87rem/1.5 ui-monospace,monospace;text-align:right}
+
+.falscard{border:1px solid var(--line);border-left:4px solid #196d60;border-radius:8px;padding:12px 14px;margin-top:11px;background:#faf9fc;overflow-wrap:anywhere}
+.falscard.broken{border-left-color:var(--red)}
+.falscard h3{font-size:1rem}
+.falscard .boundary{font:600 .8rem/1.5 ui-monospace,monospace;color:var(--purple);margin-top:3px}
+.falscard ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.86rem}
+.falscard li{margin-top:3px}
+
+#graph svg text.lane{fill:#41445d}
+.node{cursor:pointer}
+
+@media(max-width:740px){
+ .panelgrid{grid-template-columns:1fr;gap:9px}
+ .transport{flex-wrap:wrap}
+ .transport input{flex:1 1 100%}
+ .kv{flex-direction:column;gap:1px}
+ .kv>span:last-child{text-align:left}
+ .falscard ul{padding-left:15px}
+}
+/* The recorded-mode label is longer than the original inspector badge. */
+@media(max-width:740px){
+ .top{flex-wrap:wrap;padding-block:8px}
+ .hero .mode{white-space:normal;max-width:100%;overflow-wrap:anywhere;min-width:0}
+}
+
+.kv > span {min-width:0;overflow-wrap:anywhere}
