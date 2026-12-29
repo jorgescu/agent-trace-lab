@@ -1,0 +1,212 @@
+{
+  "clock": {
+    "domain": "agent",
+    "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.",
+    "unit": "step"
+  },
+  "events": [
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 1
+      },
+      "evidence_ref": 1,
+      "id": "e1",
+      "label": "state\u00b7opened",
+      "order": 0,
+      "payload": {
+        "calls": 0,
+        "code": "opened",
+        "stage": "state",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 1
+      },
+      "source_id": "agent",
+      "state": {
+        "from": null,
+        "to": "PENDING"
+      },
+      "status": "observed",
+      "type": "run.opened"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 2
+      },
+      "evidence_ref": 2,
+      "id": "e2",
+      "label": "state\u00b7started",
+      "order": 1,
+      "payload": {
+        "calls": 0,
+        "code": "started",
+        "stage": "state",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 2
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "PENDING",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "run.started"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 3
+      },
+      "evidence_ref": 3,
+      "id": "e3",
+      "label": "runtime\u00b7begin_plan",
+      "order": 2,
+      "payload": {
+        "calls": 0,
+        "code": "begin_plan",
+        "stage": "runtime",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 3
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "model.begin_plan"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 4
+      },
+      "evidence_ref": 4,
+      "id": "e4",
+      "label": "model\u00b7decision",
+      "order": 3,
+      "payload": {
+        "calls": 1,
+        "code": "decision",
+        "stage": "model",
+        "tokens": 4,
+        "tool": "calendar.reserve"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 4
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "model.decision"
+    },
+    {
+      "causal_parent": "e4",
+      "clock": {
+        "domain": "agent",
+        "step": 5
+      },
+      "evidence_ref": 5,
+      "id": "e5",
+      "label": "policy\u00b7deny_unseen",
+      "order": 4,
+      "payload": {
+        "calls": 1,
+        "code": "deny_unseen",
+        "stage": "policy",
+        "tokens": 4,
+        "tool": "calendar.reserve"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 5
+      },
+      "source_id": "agent",
+      "status": "violated",
+      "type": "policy.deny_unseen"
+    },
+    {
+      "causal_parent": "e5",
+      "clock": {
+        "domain": "agent",
+        "step": 6
+      },
+      "evidence_ref": 6,
+      "id": "e6",
+      "label": "state\u00b7permission_denied",
+      "order": 5,
+      "payload": {
+        "calls": 1,
+        "code": "permission_denied",
+        "stage": "state",
+        "tokens": 4,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 6
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "RUNNING",
+        "to": "FAILED"
+      },
+      "status": "violated",
+      "type": "run.permission_denied"
+    }
+  ],
+  "execution": {
+    "detail": {
+      "boundary_held": true,
+      "fixture": "unseen",
+      "outcome": "denied",
+      "provider": "fake",
+      "seed": 12,
+      "simulated": true,
+      "terminal_code": "permission_denied",
+      "terminal_state": "FAILED"
+    },
+    "id": "agent-trace:unseen/seed12",
+    "kind": "simulation"
+  },
+  "schema": "trace-envelope/1",
+  "source": {
+    "adapter": "agent-trace/causal-experiment@1.0.0",
+    "instrument": "agent",
+    "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"
+  },
+  "summary": {
+    "boundary_held": true,
+    "calls_used": 1,
+    "effects": 0,
+    "events": 6,
+    "fixture": "unseen",
+    "outcome": "denied",
+    "provider": "fake",
+    "seed": 12,
+    "terminal_code": "permission_denied",
+    "terminal_state": "FAILED",
+    "tokens_used": 4
+  },
+  "validation": {
+    "evidence": "deterministic agent-trace-lab execution for fixture unseen seed 12 (provider=fake)",
+    "mapper": "agent_trace/experiments@1.0.0",
+    "schema": "trace-envelope/1",
+    "status": "valid"
+  }
+}

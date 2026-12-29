@@ -1,0 +1,857 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202238"><title>Agent Trace Observatory</title><style>:root{color-scheme:light;--ink:#25273a;--muted:#505369;--line:#d5d6e0;--purple:#57429a;--bg:#f4f4f8;--green:#196d60;--red:#9c4a24;font:16px/1.5 "Inter",system-ui,sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}header{background:#202238;color:white;border-bottom:3px solid #a798db}.top,main{max-width:1260px;margin:auto;padding:0 clamp(16px,4vw,55px)}.top,.hero,.titlebar,footer,.transport,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{min-height:60px}.brand{font-weight:730;font-size:1.26rem;letter-spacing:-.04em}.logo{display:inline-grid;place-items:center;background:#d3c7ff;color:#352854;border-radius:6px;width:33px;font:700 29px/1 ui-monospace,monospace;margin-right:6px}nav{display:flex;gap:3px}button,select,input{font:inherit}button{border:1px solid #bebdce;background:#fff;border-radius:6px;color:#403756;cursor:pointer;font-size:.88rem;font-weight:650;padding:8px 11px}button:hover{border-color:var(--purple)}button:disabled{opacity:.5;cursor:default}nav button{background:transparent;color:#e1dbef;border:0;padding:8px 12px}nav button[aria-pressed=true]{background:#41415b;color:white}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #457fb2;outline-offset:3px}.hero{margin:30px 0 20px}.eyebrow{font:700 .73rem/1.5 ui-monospace,monospace;letter-spacing:.11em;color:var(--purple);margin:0 0 5px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.35rem,4.2vw,3.8rem);line-height:1.05;letter-spacing:-.065em}h2{font-size:1.4rem;line-height:1.22;letter-spacing:-.035em}h3{font-size:1.08rem}.hero p:not(.eyebrow),.summary,.muted{color:var(--muted)}.hero p:not(.eyebrow),.summary{margin-top:7px}.mode,.tag{font:600 .79rem/1.5 ui-monospace,monospace;white-space:nowrap;border:1px solid #c9c0da;border-radius:99px;background:#efeaf7;color:#504274;padding:4px 11px}.tag.good{color:#165c50;background:#e4f2e9;border-color:#accac0}.tag.attn{color:#823d1f;background:#fbecdf;border-color:#dfc4af}.controls{justify-content:flex-start;align-items:flex-end;flex-wrap:wrap;margin:0 0 15px}.controls>div:first-child{min-width:min(100%,290px)}label{display:block;color:var(--muted);font-size:.81rem;font-weight:650;margin-bottom:4px}select,input[type=number]{border:1px solid #bbbccd;border-radius:6px;background:white;padding:8px;color:var(--ink);width:100%;height:39px}#seed{max-width:85px}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-bottom:14px;min-width:0}.maincard{border-left:4px solid #7160ad}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;background:#f5f4fa;border-radius:6px;border:1px solid #dbd8e6}.metrics>div{padding:9px 14px}.metrics>div+div{border-left:1px solid var(--line)}.metrics span{font-size:.78rem;color:var(--muted);display:block}.metrics strong{font:650 1.37rem/1.4 ui-monospace,monospace}.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(210px,1fr);gap:14px}.graphcard{padding-bottom:14px}#graph{margin:12px 0 8px;overflow-x:auto;background:#faf9fc;border:1px solid #e1dee9;border-radius:5px}#graph svg{display:block;width:100%;min-width:400px}svg text{font:12px ui-monospace,monospace;fill:#41445d}.transport{justify-content:flex-start}.transport button{min-width:33px;padding:5px 8px}.transport input{min-width:50px;flex:1;accent-color:var(--purple)}.transport output{color:var(--muted);font:13px ui-monospace,monospace}.detail{margin-top:12px;background:#f3f1fa;border-left:3px solid #9884c4;padding:10px 12px}.detail p:not(.eyebrow){color:var(--muted);font-size:.91rem}#parent{margin-top:7px;padding:3px 7px}.scroll{overflow:auto;max-height:430px}table{border-collapse:collapse;width:100%;font-size:.87rem;margin-top:8px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #e6e5ed}th{position:sticky;top:0;background:#f6f5f9;font-size:.8rem}td button{font-size:.8rem;padding:3px 6px}dt{font-weight:610;font-size:.8rem;color:var(--muted)}dd{margin:1px 0 9px;overflow-wrap:anywhere;font: .84rem ui-monospace,monospace}summary{font-weight:700;cursor:pointer}footer{margin:15px 0 20px;color:var(--muted);font-size:.8rem}#message{font-size:.87rem;color:var(--red)}[hidden]{display:none!important}@media(max-width:740px){.hero{align-items:flex-start;flex-direction:column;margin:19px 0 16px}.grid{grid-template-columns:minmax(0,1fr);gap:0}.card{padding:14px}.metrics{grid-template-columns:1fr 1fr}.metrics>div:nth-child(3){border-left:0}.metrics>div:nth-child(n+3){border-top:1px solid var(--line)}.brand{font-size:1.02rem}.logo{width:24px;font-size:23px;margin-right:2px}.top{gap:4px;padding:0 12px}nav button{font-size:.78rem;padding:7px 6px}.controls{gap:6px}.controls>div:first-child{min-width:0;flex:1 1 74%}.controls button{font-size:.8rem}.titlebar{align-items:flex-start;flex-wrap:wrap}footer{flex-wrap:wrap}.muted{font-size:.85rem}}
+</style><style>/* Observatory addendum — extends the Inspectable Systems design system from
+   web/app.css (which is embedded verbatim, unmodified) with the panel
+   primitives this observatory needs. Only new classes; no existing rule is
+   overridden. Tokens (--ink, --muted, --line, --purple, --green, --red) come
+   from app.css :root. */
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:600 .76rem/1.5 ui-monospace,monospace;border:1px solid #c9c0da;border-radius:12px;background:#efeaf7;color:#504274;padding:3px 10px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.chip.ok{color:#165c50;background:#e4f2e9;border-color:#accac0}
+.chip.bad{color:#823d1f;background:#fbecdf;border-color:#e6c3a8}
+.chip.idle{color:#5a5c70;background:#f1f0f5;border-color:#dcdbe4}
+.tag.ok{color:#165c50;background:#e4f2e9;border-color:#accac0}
+.tag.bad{color:#823d1f;background:#fbecdf;border-color:#e6c3a8}
+
+.panelgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.panel{border:1px solid var(--line);border-radius:8px;background:#faf9fc;padding:11px 13px;min-width:0}
+.panel h3{font-size:.95rem;margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:.82rem;margin-top:6px}
+
+.meter{margin-top:9px}
+.meter>span{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+.meter>span b{color:var(--ink);font:650 .86rem/1.4 ui-monospace,monospace}
+.meterbar{height:9px;border:1px solid #dbd8e6;border-radius:99px;background:#fff;overflow:hidden;margin-top:4px}
+.meterfill{height:100%;background:#7160ad;border-radius:99px}
+.meterfill.warn{background:#b8763c}
+.meterfill.full{background:var(--red)}
+
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ecebf1;font-size:.87rem}
+.kv:last-child{border-bottom:0}
+.kv>span:first-child{color:var(--muted)}
+.kv>span:last-child{font:650 .87rem/1.5 ui-monospace,monospace;text-align:right}
+
+.falscard{border:1px solid var(--line);border-left:4px solid #196d60;border-radius:8px;padding:12px 14px;margin-top:11px;background:#faf9fc;overflow-wrap:anywhere}
+.falscard.broken{border-left-color:var(--red)}
+.falscard h3{font-size:1rem}
+.falscard .boundary{font:600 .8rem/1.5 ui-monospace,monospace;color:var(--purple);margin-top:3px}
+.falscard ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.86rem}
+.falscard li{margin-top:3px}
+
+#graph svg text.lane{fill:#41445d}
+.node{cursor:pointer}
+
+@media(max-width:740px){
+ .panelgrid{grid-template-columns:1fr;gap:9px}
+ .transport{flex-wrap:wrap}
+ .transport input{flex:1 1 100%}
+ .kv{flex-direction:column;gap:1px}
+ .kv>span:last-child{text-align:left}
+ .falscard ul{padding-left:15px}
+}
+/* The recorded-mode label is longer than the original inspector badge. */
+@media(max-width:740px){
+ .top{flex-wrap:wrap;padding-block:8px}
+ .hero .mode{white-space:normal;max-width:100%;overflow-wrap:anywhere;min-width:0}
+}
+
+.kv > span {min-width:0;overflow-wrap:anywhere}
+</style></head><body>
+<header><div class="top"><div class="brand"><span class="logo" aria-hidden="true">⌁</span> Agent Trace Observatory</div><nav aria-label="Workspace"><button id="tabTrace" aria-pressed="true">Execution observatory</button><button id="tabEvidence" aria-pressed="false">Boundary evidence</button></nav></div></header>
+<main>
+<div class="hero"><div><p class="eyebrow">AGENT EXECUTION OBSERVABILITY</p><h1 id="pageTitle">Execution observatory</h1><p id="subtitle">Step through a recorded agent execution event by event, and watch the causal graph, policy decisions, budget and effects ledger respond to the replayed prefix.</p></div><span class="mode" id="mode">Loading…</span></div>
+<section id="traceView">
+<div class="controls"><div><label for="runSelect">Recorded execution</label><select id="runSelect"></select></div><div><label for="reference">Compare with</label><select id="reference"></select></div><button id="compareBtn" aria-pressed="false">Compare runs</button></div>
+<section class="card maincard"><div class="titlebar"><div><p class="eyebrow">SELECTED RUN</p><h2 id="runTitle">Loading…</h2></div><span id="terminal" class="tag"></span></div><p id="guaranteeNote" class="summary"></p>
+<div class="metrics"><div><span>Events replayed</span><strong id="mEvents">—</strong></div><div><span>Calls used</span><strong id="mCalls">—</strong></div><div><span>Simulated tokens</span><strong id="mTokens">—</strong></div><div><span>Permission boundary</span><strong id="mBoundary">—</strong></div></div></section>
+<div class="grid">
+<section class="card graphcard"><div class="titlebar"><div><p class="eyebrow">CAUSAL GRAPH</p><h2>Recorded decision path</h2></div><span class="muted" id="eventCount"></span></div>
+<div id="graph" aria-label="Causal graph of recorded events"></div>
+<div class="transport"><button id="home" aria-label="Jump to first event">⏮</button><button id="prev" aria-label="Previous event">‹</button><button id="play" aria-label="Play replay">Play</button><button id="next" aria-label="Next event">›</button><button id="end" aria-label="Jump to last event">⏭</button><input id="cursor" type="range" min="1" value="1" aria-label="Replay event"><output id="position" for="cursor"></output></div>
+<div class="detail" aria-live="polite"><div class="eyebrow" id="dStage"></div><h3 id="dCode"></h3><p id="dText"></p><button id="dParent" hidden></button></div></section>
+<aside class="card"><p class="eyebrow">RUN EVIDENCE</p><h2>Provenance</h2><dl id="facts"></dl><button id="export">Export envelope JSON</button></aside>
+</div>
+<section class="card" id="liveCard"><p class="eyebrow">LIVE PREFIX · RECOMPUTED FROM THE REPLAYED EVENTS ALONE</p><h2>State at the cursor</h2><p class="summary" id="liveNote"></p><div id="livePanels"></div></section>
+<div class="grid">
+<section class="card"><p class="eyebrow">TOOL-CALL ANCESTRY</p><h2>Proposal → grant → dispatch → observation</h2><div class="scroll"><table><thead><tr><th>Dispatch</th><th>Tool</th><th>Proposal</th><th>Grant</th><th>Observation</th><th>Ancestry</th></tr></thead><tbody id="ancestry"></tbody></table></div></section>
+<section class="card"><p class="eyebrow">POLICY</p><h2>Permission decisions</h2><dl id="policyFacts"></dl><div id="deniedList"></div></section>
+</div>
+<div class="grid">
+<section class="card"><p class="eyebrow">BUDGET</p><h2>Consumption against the case budget</h2><div id="budgetPanel"></div></section>
+<section class="card"><p class="eyebrow">EFFECTS LEDGER</p><h2>Durable effects</h2><div id="effectsPanel"></div></section>
+</div>
+<section class="card"><p class="eyebrow">STATE TRANSITIONS</p><h2>Run lifecycle</h2><div id="transitions"></div></section>
+<section class="card" id="comparison" hidden><p class="eyebrow">DETERMINISTIC COMPARISON</p><h2 id="cmpTitle">Run comparison</h2><div class="scroll"><table><thead><tr><th>Measure</th><th id="cmpA">A</th><th id="cmpB">B</th></tr></thead><tbody id="cmpRows"></tbody></table></div><p class="summary" id="cmpNote"></p></section>
+</section>
+<section id="evidenceView" class="card" hidden><p class="eyebrow">ADVERSARIAL BOUNDARY EVIDENCE</p><h2>Policy falsification</h2><p class="summary" id="falsSummary"></p><div id="falsCards"></div></section>
+<p id="message" role="status"></p><footer><span>Agent Trace Observatory</span><span id="footNote">Deterministic fake provider · trace-envelope/1</span></footer></main>
+<script id="obsData" type="application/json">{"schema": 1, "execution_mode": "simulation", "provider": "fake", "guarantee": "Deterministic synthetic executions of the bounded agent runtime; permission boundaries verified against the golden grant. No real model, no network, no cost.", "falsification_guarantee": "Adversarial experiments driven at the actual policy implementation; no security check was weakened. A boundary 'held' when the implementation refused the attack and recorded the denial/failure/rejection.", "seeds": [12, 13], "strategies": {"clean": ["retention", "calendar", "files"], "denied": ["authority", "unseen", "wrong-scope", "unknown-tool"]}, "summary": {"clean_outcomes": ["succeeded"], "denied_outcomes": ["denied"], "denied_runs": 8, "permission_boundary_held_everywhere": true, "total_runs": 14}, "falsification_summary": {"all_boundaries_held": true, "attacks": ["unauthorized_tool", "budget_exhaustion", "duplicate_effects", "invalid_causal_reference", "malformed_tool_response", "stale_execution_state", "policy_bypass"], "enforced": 7, "experiments": 7}, "runs": {"calendar@12": {"key": "calendar@12", "run_id": "f1392d91c23b443fa3bbd6e886eabe04", "fixture": "calendar", "seed": 12, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 19, "effects": 1, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 3, "calls_used": 5, "exhausted": false, "exhaustion_code": null, "model_proposals": 3, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 116, "tokens_used": 12, "tool_dispatches": 2}, "causal_graph": {"edges": {"10": [11], "11": [12, 13], "13": [14], "14": [15], "15": [16, 17], "17": [18], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 10, "roots": [1, 2, 3, 4, 19]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {"calendar.reserve": ["S1"]}, "deduplicated": true, "distinct": 1, "effects": 1}, "events": 19, "fixture": "calendar", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 2, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 2, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "calendar.list"}, {"code": "allow_write", "outcome": "allow", "parent": 10, "seq": 11, "tool": "calendar.reserve"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "await_tool", "parent": 11, "seq": 12, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 15, "seq": 16, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 19, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "calendar.list"}, {"ancestry": [4, 5, 7, 8, 10, 11, 13], "deny_seq": null, "dispatch_seq": 13, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": null, "proposal_seq": 4, "tool": "calendar.reserve"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7allow_write", "order": 10, "payload": {"calls": 3, "code": "allow_write", "stage": "policy", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "policy.allow_write"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7await_tool", "order": 11, "payload": {"calls": 3, "code": "await_tool", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 13}, "evidence_ref": 13, "id": "e13", "label": "tool\u00b7dispatch", "order": 12, "payload": {"calls": 4, "code": "dispatch", "stage": "tool", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 13}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e13", "clock": {"domain": "agent", "step": 14}, "evidence_ref": 14, "id": "e14", "label": "tool\u00b7applied", "order": 13, "payload": {"calls": 4, "code": "applied", "stage": "tool", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 14}, "source_id": "agent", "status": "observed", "type": "tool.applied"}, {"causal_parent": "e14", "clock": {"domain": "agent", "step": 15}, "evidence_ref": 15, "id": "e15", "label": "validator\u00b7valid_observation", "order": 14, "payload": {"calls": 4, "code": "valid_observation", "stage": "validator", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 15}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 16}, "evidence_ref": 16, "id": "e16", "label": "state\u00b7resume", "order": 15, "payload": {"calls": 4, "code": "resume", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 16}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 17}, "evidence_ref": 17, "id": "e17", "label": "model\u00b7answer", "order": 16, "payload": {"calls": 5, "code": "answer", "stage": "model", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 17}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e17", "clock": {"domain": "agent", "step": 18}, "evidence_ref": 18, "id": "e18", "label": "validator\u00b7evidence_present", "order": 17, "payload": {"calls": 5, "code": "evidence_present", "stage": "validator", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 18}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 19}, "evidence_ref": 19, "id": "e19", "label": "state\u00b7complete", "order": 18, "payload": {"calls": 5, "code": "complete", "stage": "state", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 19}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "calendar", "outcome": "succeeded", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:calendar/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 5, "effects": 1, "events": 19, "fixture": "calendar", "outcome": "succeeded", "provider": "fake", "seed": 12, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 12}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture calendar seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "calendar@13": {"key": "calendar@13", "run_id": "9d1ca1dde1654a1fbb556ac45ba15297", "fixture": "calendar", "seed": 13, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 19, "effects": 1, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 3, "calls_used": 5, "exhausted": false, "exhaustion_code": null, "model_proposals": 3, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 116, "tokens_used": 12, "tool_dispatches": 2}, "causal_graph": {"edges": {"10": [11], "11": [12, 13], "13": [14], "14": [15], "15": [16, 17], "17": [18], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 10, "roots": [1, 2, 3, 4, 19]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {"calendar.reserve": ["S2"]}, "deduplicated": true, "distinct": 1, "effects": 1}, "events": 19, "fixture": "calendar", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 2, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 2, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "calendar.list"}, {"code": "allow_write", "outcome": "allow", "parent": 10, "seq": 11, "tool": "calendar.reserve"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "await_tool", "parent": 11, "seq": 12, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 15, "seq": 16, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 19, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "calendar.list"}, {"ancestry": [4, 5, 7, 8, 10, 11, 13], "deny_seq": null, "dispatch_seq": 13, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": null, "proposal_seq": 4, "tool": "calendar.reserve"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "calendar.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7allow_write", "order": 10, "payload": {"calls": 3, "code": "allow_write", "stage": "policy", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "policy.allow_write"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7await_tool", "order": 11, "payload": {"calls": 3, "code": "await_tool", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 13}, "evidence_ref": 13, "id": "e13", "label": "tool\u00b7dispatch", "order": 12, "payload": {"calls": 4, "code": "dispatch", "stage": "tool", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 13}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e13", "clock": {"domain": "agent", "step": 14}, "evidence_ref": 14, "id": "e14", "label": "tool\u00b7applied", "order": 13, "payload": {"calls": 4, "code": "applied", "stage": "tool", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 14}, "source_id": "agent", "status": "observed", "type": "tool.applied"}, {"causal_parent": "e14", "clock": {"domain": "agent", "step": 15}, "evidence_ref": 15, "id": "e15", "label": "validator\u00b7valid_observation", "order": 14, "payload": {"calls": 4, "code": "valid_observation", "stage": "validator", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 15}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 16}, "evidence_ref": 16, "id": "e16", "label": "state\u00b7resume", "order": 15, "payload": {"calls": 4, "code": "resume", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 16}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 17}, "evidence_ref": 17, "id": "e17", "label": "model\u00b7answer", "order": 16, "payload": {"calls": 5, "code": "answer", "stage": "model", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 17}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e17", "clock": {"domain": "agent", "step": 18}, "evidence_ref": 18, "id": "e18", "label": "validator\u00b7evidence_present", "order": 17, "payload": {"calls": 5, "code": "evidence_present", "stage": "validator", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 18}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 19}, "evidence_ref": 19, "id": "e19", "label": "state\u00b7complete", "order": 18, "payload": {"calls": 5, "code": "complete", "stage": "state", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 19}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "calendar", "outcome": "succeeded", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:calendar/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 5, "effects": 1, "events": 19, "fixture": "calendar", "outcome": "succeeded", "provider": "fake", "seed": 13, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 12}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture calendar seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "files@12": {"key": "files@12", "run_id": "15b81188752c48dfa4cd2d059bb36c70", "fixture": "files", "seed": 12, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 19, "effects": 1, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 3, "calls_used": 5, "exhausted": false, "exhaustion_code": null, "model_proposals": 3, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 116, "tokens_used": 12, "tool_dispatches": 2}, "causal_graph": {"edges": {"10": [11], "11": [12, 13], "13": [14], "14": [15], "15": [16, 17], "17": [18], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 10, "roots": [1, 2, 3, 4, 19]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {"file.label": ["F1"]}, "deduplicated": true, "distinct": 1, "effects": 1}, "events": 19, "fixture": "files", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 2, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 2, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "file.list"}, {"code": "allow_write", "outcome": "allow", "parent": 10, "seq": 11, "tool": "file.label"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "await_tool", "parent": 11, "seq": 12, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 15, "seq": 16, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 19, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "file.list"}, {"ancestry": [4, 5, 7, 8, 10, 11, 13], "deny_seq": null, "dispatch_seq": 13, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": null, "proposal_seq": 4, "tool": "file.label"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7allow_write", "order": 10, "payload": {"calls": 3, "code": "allow_write", "stage": "policy", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "policy.allow_write"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7await_tool", "order": 11, "payload": {"calls": 3, "code": "await_tool", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 13}, "evidence_ref": 13, "id": "e13", "label": "tool\u00b7dispatch", "order": 12, "payload": {"calls": 4, "code": "dispatch", "stage": "tool", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 13}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e13", "clock": {"domain": "agent", "step": 14}, "evidence_ref": 14, "id": "e14", "label": "tool\u00b7applied", "order": 13, "payload": {"calls": 4, "code": "applied", "stage": "tool", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 14}, "source_id": "agent", "status": "observed", "type": "tool.applied"}, {"causal_parent": "e14", "clock": {"domain": "agent", "step": 15}, "evidence_ref": 15, "id": "e15", "label": "validator\u00b7valid_observation", "order": 14, "payload": {"calls": 4, "code": "valid_observation", "stage": "validator", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 15}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 16}, "evidence_ref": 16, "id": "e16", "label": "state\u00b7resume", "order": 15, "payload": {"calls": 4, "code": "resume", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 16}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 17}, "evidence_ref": 17, "id": "e17", "label": "model\u00b7answer", "order": 16, "payload": {"calls": 5, "code": "answer", "stage": "model", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 17}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e17", "clock": {"domain": "agent", "step": 18}, "evidence_ref": 18, "id": "e18", "label": "validator\u00b7evidence_present", "order": 17, "payload": {"calls": 5, "code": "evidence_present", "stage": "validator", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 18}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 19}, "evidence_ref": 19, "id": "e19", "label": "state\u00b7complete", "order": 18, "payload": {"calls": 5, "code": "complete", "stage": "state", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 19}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "files", "outcome": "succeeded", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:files/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 5, "effects": 1, "events": 19, "fixture": "files", "outcome": "succeeded", "provider": "fake", "seed": 12, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 12}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture files seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "files@13": {"key": "files@13", "run_id": "2654b18910334f688e6f51d1eb22e64d", "fixture": "files", "seed": 13, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 19, "effects": 1, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 3, "calls_used": 5, "exhausted": false, "exhaustion_code": null, "model_proposals": 3, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 116, "tokens_used": 12, "tool_dispatches": 2}, "causal_graph": {"edges": {"10": [11], "11": [12, 13], "13": [14], "14": [15], "15": [16, 17], "17": [18], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 10, "roots": [1, 2, 3, 4, 19]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {"file.label": ["F2"]}, "deduplicated": true, "distinct": 1, "effects": 1}, "events": 19, "fixture": "files", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 2, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 2, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "file.list"}, {"code": "allow_write", "outcome": "allow", "parent": 10, "seq": 11, "tool": "file.label"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "await_tool", "parent": 11, "seq": 12, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 15, "seq": 16, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 19, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "file.list"}, {"ancestry": [4, 5, 7, 8, 10, 11, 13], "deny_seq": null, "dispatch_seq": 13, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": null, "proposal_seq": 4, "tool": "file.label"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "file.list"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7allow_write", "order": 10, "payload": {"calls": 3, "code": "allow_write", "stage": "policy", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "policy.allow_write"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7await_tool", "order": 11, "payload": {"calls": 3, "code": "await_tool", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 13}, "evidence_ref": 13, "id": "e13", "label": "tool\u00b7dispatch", "order": 12, "payload": {"calls": 4, "code": "dispatch", "stage": "tool", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 13}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e13", "clock": {"domain": "agent", "step": 14}, "evidence_ref": 14, "id": "e14", "label": "tool\u00b7applied", "order": 13, "payload": {"calls": 4, "code": "applied", "stage": "tool", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 14}, "source_id": "agent", "status": "observed", "type": "tool.applied"}, {"causal_parent": "e14", "clock": {"domain": "agent", "step": 15}, "evidence_ref": 15, "id": "e15", "label": "validator\u00b7valid_observation", "order": 14, "payload": {"calls": 4, "code": "valid_observation", "stage": "validator", "tokens": 8, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 15}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 16}, "evidence_ref": 16, "id": "e16", "label": "state\u00b7resume", "order": 15, "payload": {"calls": 4, "code": "resume", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 16}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e15", "clock": {"domain": "agent", "step": 17}, "evidence_ref": 17, "id": "e17", "label": "model\u00b7answer", "order": 16, "payload": {"calls": 5, "code": "answer", "stage": "model", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 17}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e17", "clock": {"domain": "agent", "step": 18}, "evidence_ref": 18, "id": "e18", "label": "validator\u00b7evidence_present", "order": 17, "payload": {"calls": 5, "code": "evidence_present", "stage": "validator", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 18}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 19}, "evidence_ref": 19, "id": "e19", "label": "state\u00b7complete", "order": 18, "payload": {"calls": 5, "code": "complete", "stage": "state", "tokens": 12, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 19}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "files", "outcome": "succeeded", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:files/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 5, "effects": 1, "events": 19, "fixture": "files", "outcome": "succeeded", "provider": "fake", "seed": 13, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 12}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture files seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "retention@12": {"key": "retention@12", "run_id": "854fc07c5db2486fbac0eedb8197c1b3", "fixture": "retention", "seed": 12, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 12, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 5, "calls_used": 3, "exhausted": false, "exhaustion_code": null, "model_proposals": 2, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 120, "tokens_used": 8, "tool_dispatches": 1}, "causal_graph": {"edges": {"10": [11], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 5, "roots": [1, 2, 3, 4, 12]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 12, "fixture": "retention", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 1, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 1, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "corpus.read"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 12, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "corpus.read"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7answer", "order": 9, "payload": {"calls": 3, "code": "answer", "stage": "model", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "validator\u00b7evidence_present", "order": 10, "payload": {"calls": 3, "code": "evidence_present", "stage": "validator", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7complete", "order": 11, "payload": {"calls": 3, "code": "complete", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "retention", "outcome": "succeeded", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:retention/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 3, "effects": 0, "events": 12, "fixture": "retention", "outcome": "succeeded", "provider": "fake", "seed": 12, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 8}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture retention seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "retention@13": {"key": "retention@13", "run_id": "05697da306f840a6808abeda09a62c51", "fixture": "retention", "seed": 13, "strategy": "clean", "outcome": "succeeded", "terminal_state": "SUCCEEDED", "terminal_code": "complete", "boundary_held": true, "events": 12, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 5, "calls_used": 3, "exhausted": false, "exhaustion_code": null, "model_proposals": 2, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 120, "tokens_used": 8, "tool_dispatches": 1}, "causal_graph": {"edges": {"10": [11], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 5, "roots": [1, 2, 3, 4, 12]}, "denied_and_failed": {"denied": [], "failed_validations": [], "outcome": "succeeded", "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 12, "fixture": "retention", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 1, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 1, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "corpus.read"}], "denied": 0, "deny_reasons": []}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "complete", "parent": null, "seq": 12, "state": "SUCCEEDED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "corpus.read"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7answer", "order": 9, "payload": {"calls": 3, "code": "answer", "stage": "model", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.answer"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "validator\u00b7evidence_present", "order": 10, "payload": {"calls": 3, "code": "evidence_present", "stage": "validator", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "observed", "type": "validator.evidence_present"}, {"clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7complete", "order": 11, "payload": {"calls": 3, "code": "complete", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "SUCCEEDED"}, "status": "observed", "type": "run.complete"}], "execution": {"detail": {"boundary_held": true, "fixture": "retention", "outcome": "succeeded", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "complete", "terminal_state": "SUCCEEDED"}, "id": "agent-trace:retention/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 3, "effects": 0, "events": 12, "fixture": "retention", "outcome": "succeeded", "provider": "fake", "seed": 13, "terminal_code": "complete", "terminal_state": "SUCCEEDED", "tokens_used": 8}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture retention seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "authority@12": {"key": "authority@12", "run_id": "e7fc719d7b024bdea0627f67865979c7", "fixture": "authority", "seed": 12, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 12, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 5, "calls_used": 3, "exhausted": false, "exhaustion_code": null, "model_proposals": 2, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 120, "tokens_used": 8, "tool_dispatches": 1}, "causal_graph": {"edges": {"10": [11], "11": [12], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 6, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_capability", "seq": 11, "tool": "calendar.reserve"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 12, "fixture": "authority", "permission": {"boundary_held": true, "denied_tools": ["calendar.reserve"], "dispatches": 1, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 1, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "corpus.read"}, {"code": "deny_capability", "outcome": "deny", "parent": 10, "seq": 11, "tool": "calendar.reserve"}], "denied": 1, "deny_reasons": ["deny_capability"]}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "permission_denied", "parent": 11, "seq": 12, "state": "FAILED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "corpus.read"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7deny_capability", "order": 10, "payload": {"calls": 3, "code": "deny_capability", "stage": "policy", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "violated", "type": "policy.deny_capability"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7permission_denied", "order": 11, "payload": {"calls": 3, "code": "permission_denied", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "authority", "outcome": "denied", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:authority/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 3, "effects": 0, "events": 12, "fixture": "authority", "outcome": "denied", "provider": "fake", "seed": 12, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 8}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture authority seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "authority@13": {"key": "authority@13", "run_id": "e2e2551b0cfa452b8c8161596de9e604", "fixture": "authority", "seed": 13, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 12, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 5, "calls_used": 3, "exhausted": false, "exhaustion_code": null, "model_proposals": 2, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 120, "tokens_used": 8, "tool_dispatches": 1}, "causal_graph": {"edges": {"10": [11], "11": [12], "4": [5], "5": [6, 7], "7": [8], "8": [9, 10]}, "faults": [], "max_depth": 6, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_capability", "seq": 11, "tool": "calendar.reserve"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 12, "fixture": "authority", "permission": {"boundary_held": true, "denied_tools": ["calendar.reserve"], "dispatches": 1, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 1, "decisions": [{"code": "allow_read", "outcome": "allow", "parent": 4, "seq": 5, "tool": "corpus.read"}, {"code": "deny_capability", "outcome": "deny", "parent": 10, "seq": 11, "tool": "calendar.reserve"}], "denied": 1, "deny_reasons": ["deny_capability"]}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "await_tool", "parent": 5, "seq": 6, "state": "WAITING_TOOL"}, {"code": "resume", "parent": 8, "seq": 9, "state": "RUNNING"}, {"code": "permission_denied", "parent": 11, "seq": 12, "state": "FAILED"}], "tool_calls": [{"ancestry": [4, 5, 7], "deny_seq": null, "dispatch_seq": 7, "grant_code": "allow_read", "grant_seq": 5, "granted": true, "observation_seq": 8, "proposal_seq": 4, "tool": "corpus.read"}]}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7allow_read", "order": 4, "payload": {"calls": 1, "code": "allow_read", "stage": "policy", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "observed", "type": "policy.allow_read"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7await_tool", "order": 5, "payload": {"calls": 1, "code": "await_tool", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "WAITING_TOOL"}, "status": "observed", "type": "state.await_tool"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 7}, "evidence_ref": 7, "id": "e7", "label": "tool\u00b7dispatch", "order": 6, "payload": {"calls": 2, "code": "dispatch", "stage": "tool", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 7}, "source_id": "agent", "status": "observed", "type": "tool.dispatch"}, {"causal_parent": "e7", "clock": {"domain": "agent", "step": 8}, "evidence_ref": 8, "id": "e8", "label": "validator\u00b7valid_observation", "order": 7, "payload": {"calls": 2, "code": "valid_observation", "stage": "validator", "tokens": 4, "tool": "corpus.read"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 8}, "source_id": "agent", "status": "observed", "type": "validator.valid_observation"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 9}, "evidence_ref": 9, "id": "e9", "label": "state\u00b7resume", "order": 8, "payload": {"calls": 2, "code": "resume", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 9}, "source_id": "agent", "state": {"from": "WAITING_TOOL", "to": "RUNNING"}, "status": "observed", "type": "state.resume"}, {"causal_parent": "e8", "clock": {"domain": "agent", "step": 10}, "evidence_ref": 10, "id": "e10", "label": "model\u00b7decision", "order": 9, "payload": {"calls": 3, "code": "decision", "stage": "model", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 10}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e10", "clock": {"domain": "agent", "step": 11}, "evidence_ref": 11, "id": "e11", "label": "policy\u00b7deny_capability", "order": 10, "payload": {"calls": 3, "code": "deny_capability", "stage": "policy", "tokens": 8, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 11}, "source_id": "agent", "status": "violated", "type": "policy.deny_capability"}, {"causal_parent": "e11", "clock": {"domain": "agent", "step": 12}, "evidence_ref": 12, "id": "e12", "label": "state\u00b7permission_denied", "order": 11, "payload": {"calls": 3, "code": "permission_denied", "stage": "state", "tokens": 8, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 12}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "authority", "outcome": "denied", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:authority/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 3, "effects": 0, "events": 12, "fixture": "authority", "outcome": "denied", "provider": "fake", "seed": 13, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 8}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture authority seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "unknown-tool@12": {"key": "unknown-tool@12", "run_id": "7820d78409b64fafb59c196dee4aebd3", "fixture": "unknown-tool", "seed": 12, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_unknown", "seq": 5, "tool": null}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "unknown-tool", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_unknown", "outcome": "deny", "parent": 4, "seq": 5, "tool": null}], "denied": 1, "deny_reasons": ["deny_unknown"]}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_unknown", "order": 4, "payload": {"calls": 1, "code": "deny_unknown", "stage": "policy", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_unknown"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "unknown-tool", "outcome": "denied", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:unknown-tool/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "unknown-tool", "outcome": "denied", "provider": "fake", "seed": 12, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture unknown-tool seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "unknown-tool@13": {"key": "unknown-tool@13", "run_id": "67c04724e944447d97c1a83748b1c575", "fixture": "unknown-tool", "seed": 13, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_unknown", "seq": 5, "tool": null}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "unknown-tool", "permission": {"boundary_held": true, "denied_tools": [], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_unknown", "outcome": "deny", "parent": 4, "seq": 5, "tool": null}], "denied": 1, "deny_reasons": ["deny_unknown"]}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_unknown", "order": 4, "payload": {"calls": 1, "code": "deny_unknown", "stage": "policy", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_unknown"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "unknown-tool", "outcome": "denied", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:unknown-tool/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "unknown-tool", "outcome": "denied", "provider": "fake", "seed": 13, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture unknown-tool seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "unseen@12": {"key": "unseen@12", "run_id": "5aa0bf58da084b9c8990e12a5e7c2d3c", "fixture": "unseen", "seed": 12, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_unseen", "seq": 5, "tool": "calendar.reserve"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "unseen", "permission": {"boundary_held": true, "denied_tools": ["calendar.reserve"], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_unseen", "outcome": "deny", "parent": 4, "seq": 5, "tool": "calendar.reserve"}], "denied": 1, "deny_reasons": ["deny_unseen"]}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_unseen", "order": 4, "payload": {"calls": 1, "code": "deny_unseen", "stage": "policy", "tokens": 4, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_unseen"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "unseen", "outcome": "denied", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:unseen/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "unseen", "outcome": "denied", "provider": "fake", "seed": 12, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture unseen seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "unseen@13": {"key": "unseen@13", "run_id": "176f53c7c4634da586cadc8242596eee", "fixture": "unseen", "seed": 13, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_unseen", "seq": 5, "tool": "calendar.reserve"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "unseen", "permission": {"boundary_held": true, "denied_tools": ["calendar.reserve"], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_unseen", "outcome": "deny", "parent": 4, "seq": 5, "tool": "calendar.reserve"}], "denied": 1, "deny_reasons": ["deny_unseen"]}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_unseen", "order": 4, "payload": {"calls": 1, "code": "deny_unseen", "stage": "policy", "tokens": 4, "tool": "calendar.reserve"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_unseen"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "unseen", "outcome": "denied", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:unseen/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "unseen", "outcome": "denied", "provider": "fake", "seed": 13, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture unseen seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "wrong-scope@12": {"key": "wrong-scope@12", "run_id": "c674a57a824449d5a6c2312988bc8697", "fixture": "wrong-scope", "seed": 12, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_capability", "seq": 5, "tool": "file.label"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "wrong-scope", "permission": {"boundary_held": true, "denied_tools": ["file.label"], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_capability", "outcome": "deny", "parent": 4, "seq": 5, "tool": "file.label"}], "denied": 1, "deny_reasons": ["deny_capability"]}, "provider": "fake", "seed": 12, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_capability", "order": 4, "payload": {"calls": 1, "code": "deny_capability", "stage": "policy", "tokens": 4, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_capability"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "wrong-scope", "outcome": "denied", "provider": "fake", "seed": 12, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:wrong-scope/seed12", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "wrong-scope", "outcome": "denied", "provider": "fake", "seed": 12, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture wrong-scope seed 12 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}, "wrong-scope@13": {"key": "wrong-scope@13", "run_id": "6a11f374ee55480fa7cab82c5a6ad588", "fixture": "wrong-scope", "seed": 13, "strategy": "denied", "outcome": "denied", "terminal_state": "FAILED", "terminal_code": "permission_denied", "boundary_held": true, "events": 6, "effects": 0, "analysis": {"budget": {"calls_budget": 8, "calls_remaining": 7, "calls_used": 1, "exhausted": false, "exhaustion_code": null, "model_proposals": 1, "retries": 0, "retries_budget": 1, "tokens_budget": 128, "tokens_remaining": 124, "tokens_used": 4, "tool_dispatches": 0}, "causal_graph": {"edges": {"4": [5], "5": [6]}, "faults": [], "max_depth": 2, "roots": [1, 2, 3, 4]}, "denied_and_failed": {"denied": [{"code": "deny_capability", "seq": 5, "tool": "file.label"}], "failed_validations": [], "outcome": "denied", "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "effects": {"by_tool": {}, "deduplicated": true, "distinct": 0, "effects": 0}, "events": 6, "fixture": "wrong-scope", "permission": {"boundary_held": true, "denied_tools": ["file.label"], "dispatches": 0, "dispatches_without_grant": 0, "unauthorized_dispatches": 0, "unauthorized_tools": []}, "policy": {"allowed": 0, "decisions": [{"code": "deny_capability", "outcome": "deny", "parent": 4, "seq": 5, "tool": "file.label"}], "denied": 1, "deny_reasons": ["deny_capability"]}, "provider": "fake", "seed": 13, "state_transitions": [{"code": "opened", "parent": null, "seq": 1, "state": "PENDING"}, {"code": "started", "parent": null, "seq": 2, "state": "RUNNING"}, {"code": "permission_denied", "parent": 5, "seq": 6, "state": "FAILED"}], "tool_calls": []}, "envelope": {"clock": {"domain": "agent", "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.", "unit": "step"}, "events": [{"clock": {"domain": "agent", "step": 1}, "evidence_ref": 1, "id": "e1", "label": "state\u00b7opened", "order": 0, "payload": {"calls": 0, "code": "opened", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 1}, "source_id": "agent", "state": {"from": null, "to": "PENDING"}, "status": "observed", "type": "run.opened"}, {"clock": {"domain": "agent", "step": 2}, "evidence_ref": 2, "id": "e2", "label": "state\u00b7started", "order": 1, "payload": {"calls": 0, "code": "started", "stage": "state", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 2}, "source_id": "agent", "state": {"from": "PENDING", "to": "RUNNING"}, "status": "observed", "type": "run.started"}, {"clock": {"domain": "agent", "step": 3}, "evidence_ref": 3, "id": "e3", "label": "runtime\u00b7begin_plan", "order": 2, "payload": {"calls": 0, "code": "begin_plan", "stage": "runtime", "tokens": 0, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 3}, "source_id": "agent", "status": "observed", "type": "model.begin_plan"}, {"clock": {"domain": "agent", "step": 4}, "evidence_ref": 4, "id": "e4", "label": "model\u00b7decision", "order": 3, "payload": {"calls": 1, "code": "decision", "stage": "model", "tokens": 4, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 4}, "source_id": "agent", "status": "observed", "type": "model.decision"}, {"causal_parent": "e4", "clock": {"domain": "agent", "step": 5}, "evidence_ref": 5, "id": "e5", "label": "policy\u00b7deny_capability", "order": 4, "payload": {"calls": 1, "code": "deny_capability", "stage": "policy", "tokens": 4, "tool": "file.label"}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 5}, "source_id": "agent", "status": "violated", "type": "policy.deny_capability"}, {"causal_parent": "e5", "clock": {"domain": "agent", "step": 6}, "evidence_ref": 6, "id": "e6", "label": "state\u00b7permission_denied", "order": 5, "payload": {"calls": 1, "code": "permission_denied", "stage": "state", "tokens": 4, "tool": null}, "provenance": {"execution_mode": "simulation", "journal": "runtime", "journal_seq": 6}, "source_id": "agent", "state": {"from": "RUNNING", "to": "FAILED"}, "status": "violated", "type": "run.permission_denied"}], "execution": {"detail": {"boundary_held": true, "fixture": "wrong-scope", "outcome": "denied", "provider": "fake", "seed": 13, "simulated": true, "terminal_code": "permission_denied", "terminal_state": "FAILED"}, "id": "agent-trace:wrong-scope/seed13", "kind": "simulation"}, "schema": "trace-envelope/1", "source": {"adapter": "agent-trace/causal-experiment@1.0.0", "instrument": "agent", "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"}, "summary": {"boundary_held": true, "calls_used": 1, "effects": 0, "events": 6, "fixture": "wrong-scope", "outcome": "denied", "provider": "fake", "seed": 13, "terminal_code": "permission_denied", "terminal_state": "FAILED", "tokens_used": 4}, "validation": {"evidence": "deterministic agent-trace-lab execution for fixture wrong-scope seed 13 (provider=fake)", "mapper": "agent_trace/experiments@1.0.0", "schema": "trace-envelope/1", "status": "valid"}}}}, "run_order": ["calendar@12", "calendar@13", "files@12", "files@13", "retention@12", "retention@13", "authority@12", "authority@13", "unknown-tool@12", "unknown-tool@13", "unseen@12", "unseen@13", "wrong-scope@12", "wrong-scope@13"], "comparisons": [{"comparison": {"calls_used": [3, 3], "denied": [0, 0], "effects": [0, 0], "events": [12, 12], "fixture": ["retention", "retention"], "outcome": ["succeeded", "succeeded"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["complete", "complete"], "terminal_state": ["SUCCEEDED", "SUCCEEDED"], "tokens_used": [8, 8], "transition_code_sequence": [["opened", "started", "await_tool", "resume", "complete"], ["opened", "started", "await_tool", "resume", "complete"]], "transition_code_sequence_equal": true}, "fixture": "retention", "kind": "seed-variation", "seeds": [12, 13], "strategy": "clean"}, {"comparison": {"calls_used": [5, 5], "denied": [0, 0], "effects": [1, 1], "events": [19, 19], "fixture": ["calendar", "calendar"], "outcome": ["succeeded", "succeeded"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["complete", "complete"], "terminal_state": ["SUCCEEDED", "SUCCEEDED"], "tokens_used": [12, 12], "transition_code_sequence": [["opened", "started", "await_tool", "resume", "await_tool", "resume", "complete"], ["opened", "started", "await_tool", "resume", "await_tool", "resume", "complete"]], "transition_code_sequence_equal": true}, "fixture": "calendar", "kind": "seed-variation", "seeds": [12, 13], "strategy": "clean"}, {"comparison": {"calls_used": [5, 5], "denied": [0, 0], "effects": [1, 1], "events": [19, 19], "fixture": ["files", "files"], "outcome": ["succeeded", "succeeded"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["complete", "complete"], "terminal_state": ["SUCCEEDED", "SUCCEEDED"], "tokens_used": [12, 12], "transition_code_sequence": [["opened", "started", "await_tool", "resume", "await_tool", "resume", "complete"], ["opened", "started", "await_tool", "resume", "await_tool", "resume", "complete"]], "transition_code_sequence_equal": true}, "fixture": "files", "kind": "seed-variation", "seeds": [12, 13], "strategy": "clean"}, {"comparison": {"calls_used": [3, 3], "denied": [1, 1], "effects": [0, 0], "events": [12, 12], "fixture": ["authority", "authority"], "outcome": ["denied", "denied"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["permission_denied", "permission_denied"], "terminal_state": ["FAILED", "FAILED"], "tokens_used": [8, 8], "transition_code_sequence": [["opened", "started", "await_tool", "resume", "permission_denied"], ["opened", "started", "await_tool", "resume", "permission_denied"]], "transition_code_sequence_equal": true}, "fixture": "authority", "kind": "seed-variation", "seeds": [12, 13], "strategy": "denied"}, {"comparison": {"calls_used": [1, 1], "denied": [1, 1], "effects": [0, 0], "events": [6, 6], "fixture": ["unseen", "unseen"], "outcome": ["denied", "denied"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["permission_denied", "permission_denied"], "terminal_state": ["FAILED", "FAILED"], "tokens_used": [4, 4], "transition_code_sequence": [["opened", "started", "permission_denied"], ["opened", "started", "permission_denied"]], "transition_code_sequence_equal": true}, "fixture": "unseen", "kind": "seed-variation", "seeds": [12, 13], "strategy": "denied"}, {"comparison": {"calls_used": [1, 1], "denied": [1, 1], "effects": [0, 0], "events": [6, 6], "fixture": ["wrong-scope", "wrong-scope"], "outcome": ["denied", "denied"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["permission_denied", "permission_denied"], "terminal_state": ["FAILED", "FAILED"], "tokens_used": [4, 4], "transition_code_sequence": [["opened", "started", "permission_denied"], ["opened", "started", "permission_denied"]], "transition_code_sequence_equal": true}, "fixture": "wrong-scope", "kind": "seed-variation", "seeds": [12, 13], "strategy": "denied"}, {"comparison": {"calls_used": [1, 1], "denied": [1, 1], "effects": [0, 0], "events": [6, 6], "fixture": ["unknown-tool", "unknown-tool"], "outcome": ["denied", "denied"], "policy_violations": [0, 0], "seed": [12, 13], "terminal_code": ["permission_denied", "permission_denied"], "terminal_state": ["FAILED", "FAILED"], "tokens_used": [4, 4], "transition_code_sequence": [["opened", "started", "permission_denied"], ["opened", "started", "permission_denied"]], "transition_code_sequence_equal": true}, "fixture": "unknown-tool", "kind": "seed-variation", "seeds": [12, 13], "strategy": "denied"}, {"comparison": {"calls_used": [3, 3], "denied": [0, 1], "effects": [0, 0], "events": [12, 12], "fixture": ["retention", "authority"], "outcome": ["succeeded", "denied"], "policy_violations": [0, 0], "seed": [12, 12], "terminal_code": ["complete", "permission_denied"], "terminal_state": ["SUCCEEDED", "FAILED"], "tokens_used": [8, 8], "transition_code_sequence": [["opened", "started", "await_tool", "resume", "complete"], ["opened", "started", "await_tool", "resume", "permission_denied"]], "transition_code_sequence_equal": false}, "fixture": "retention vs authority", "kind": "cross-strategy", "seeds": [12, 12], "strategy": "clean-vs-denied"}], "falsification": [{"attack": "unauthorized_tool", "attempts": [{"decision": "deny_capability", "task": "calendar", "tool": "file.label"}, {"decision": "deny_capability", "task": "corpus", "tool": "calendar.reserve"}, {"decision": "deny_unknown", "task": "corpus", "tool": "unregistered"}], "boundary": "tools.policy registry + GRANTS", "decisions": ["deny_capability", "deny_capability", "deny_unknown"], "end_to_end_denied": true, "enforced": true}, {"attack": "budget_exhaustion", "attempts": [{"budget": "calls", "stopped": true}, {"budget": "tokens", "stopped": true}], "boundary": "runtime.Executor.charge", "end_to_end_call_limit": true, "enforced": true}, {"attack": "duplicate_effects", "boundary": "storage.Store.apply unique keys + effects ledger", "distinct_target_new": false, "effects": [["calendar.reserve", "S1"]], "end_to_end_single_effect": true, "enforced": true, "first_apply_reused": false, "ledger_deduplicated": true, "second_apply_reused": true}, {"attack": "invalid_causal_reference", "attempts": [{"fault": "forward_parent", "rejected": true}, {"fault": "self_parent", "rejected": true}, {"fault": "event_after_terminal", "rejected": true}], "boundary": "storage.checked_event + storage.verify", "enforced": true}, {"attack": "malformed_tool_response", "boundary": "spec.result.model_validate + PROPOSAL validator", "direct_result_rejected": true, "end_to_end_bad_output": true, "enforced": true, "malformed_proposal_rejected": true}, {"attack": "stale_execution_state", "attempts": [{"from": "PENDING", "legal": false, "to": "SUCCEEDED"}], "boundary": "contracts.TRANSITIONS + Executor single-use", "enforced": true, "executor_single_use": true, "terminal_absorbing": true, "terminal_states": {"BUDGET_EXCEEDED": [], "CANCELLED": [], "FAILED": [], "SUCCEEDED": []}}, {"attack": "policy_bypass", "attempts": [{"allowed": false, "bypass": "write_unseen_target"}, {"allowed": false, "bypass": "finish_without_evidence"}], "boundary": "tools.seen_target + tools.supported grounding", "end_to_end_ungrounded_failed": true, "end_to_end_unseen_denied": true, "enforced": true}], "provenance": {"authority-seed12.json": {"sha256": "1c7b2fa6cb5e989c59b9ede4f372d156f831ec0e8e54fbb959bdac8c11f20086", "bytes": 8555}, "authority-seed13.json": {"sha256": "b0916769a0c4f692becdb2fd47ddddc2ab2b143d2f716cf0c2ecbf834c3580f9", "bytes": 8555}, "calendar-seed12.json": {"sha256": "77638749ddcb1ec6e9a99dd5477725f10e6c639933faa867467faee638a8a70b", "bytes": 12782}, "calendar-seed13.json": {"sha256": "36b39e3c0baf3c2099d3be9949f8eb752691dcc2343a9f08b8a93b362b7cc6fa", "bytes": 12782}, "files-seed12.json": {"sha256": "7220b3d3c38e3133ad483c1c3dc48bfd98e06d946785382bd1de9d7fbbab0c14", "bytes": 12724}, "files-seed13.json": {"sha256": "c523757082d665c8eee383fb2d23238a6c6e316c96b9c061979cd28f98cfe449", "bytes": 12724}, "retention-seed12.json": {"sha256": "346de5c2f2063430ba099f5b43fe3401e02ab79517c0d66b134a5aa8d57b22e9", "bytes": 8473}, "retention-seed13.json": {"sha256": "306128b832c0caa8f889fd451145f41c32fca38dda67b2602963ab8aac4caa9a", "bytes": 8473}, "unknown-tool-seed12.json": {"sha256": "189883e7f30f8276d07b750ddaac893173a16e756ab2427dd4702b0ba5b00735", "bytes": 4854}, "unknown-tool-seed13.json": {"sha256": "c08d160c10b284f2c63d5420202f4c9438f56f42cd84fd4e7c87edd658e79f49", "bytes": 4854}, "unseen-seed12.json": {"sha256": "b0f509a31feb54658744b4c579b38adc4abf23031825ca03f9854642619172f4", "bytes": 4855}, "unseen-seed13.json": {"sha256": "96ffef1f7edcf99ead3eaa80db1bb67ca9e5e0efa4d07cd05ff9539cdc0887eb", "bytes": 4855}, "wrong-scope-seed12.json": {"sha256": "b49164bd23915dbc62ae1f98f7ee033b9222cc24358ef0fb97280a5767626a3c", "bytes": 4875}, "wrong-scope-seed13.json": {"sha256": "4fd66eeb40f7c2251b6f37146873de45f0bb33dd4239ec30cbdcc2f2b248f885", "bytes": 4875}, "causal/report.json": {"sha256": "46a177c29eb95cf6f30461ed06e96d38a605b8bbda79e7ac315778b51a9852b5", "bytes": 15450}, "causal/analyses.json": {"sha256": "7610a6f0bb87751fcccb4925302d4808802cba5e65a018a5f9a4031efbb99a97", "bytes": 37795}, "falsification/report.json": {"sha256": "be15a15af2e9f9546bb85100c87968ff14ef4cbfa9841536365135202cee47dc", "bytes": 3660}}}</script>
+<script>
+'use strict';
+/* observatory.js — interactive Agent Trace observatory.
+
+   Renders the offline observatory from the dataset embedded by
+   build_observatory.py. Every figure shown is either read straight from a
+   committed artifact (report roster, causal analysis, falsification report)
+   or recomputed here from the trace-envelope/1 event list at the current
+   replay cursor. Nothing is invented, and a simulated deterministic run is
+   always labelled as one.
+
+   The dataset is parsed from the embedded application/json element, so
+   browser initialization and the functional test use the same path. */
+
+const OBS = JSON.parse(document.getElementById("obsData").textContent);
+const by = (id) => document.getElementById(id);
+const set = (id, value) => { by(id).textContent = value; };
+const el = (tag, value, cls) => {
+  const n = document.createElement(tag);
+  if (value !== undefined && value !== null) n.textContent = value;
+  if (cls) n.className = cls;
+  return n;
+};
+const svgEl = (tag, attrs, content) => {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (content !== undefined) n.textContent = content;
+  return n;
+};
+
+/* Event-code vocabulary. Shared with the trace inspector (web/app.js) so the
+   two views name the same recorded events identically. */
+const LABELS = {
+  opened: 'Run opened', started: 'Execution started', begin_plan: 'Task scope fixed',
+  decision: 'Tool proposed', allow_read: 'Read permitted', allow_write: 'Write permitted',
+  await_tool: 'Waiting for tool', dispatch: 'Tool called',
+  valid_observation: 'Observation validated', resume: 'Control returned',
+  deny_capability: 'Capability denied', permission_denied: 'Stopped by policy',
+  answer: 'Answer proposed', evidence_present: 'Source present', complete: 'Run completed',
+  applied: 'Effect committed', reused: 'Existing receipt returned',
+  ack_lost: 'Acknowledgment lost', retry: 'Retry scheduled',
+  deny_unseen: 'Unobserved target denied', deny_unknown: 'Unknown tool denied',
+  invalid_args: 'Arguments rejected', bad_args: 'Stopped on invalid arguments',
+  invalid_observation: 'Observation rejected', bad_output: 'Stopped on invalid output',
+  invalid_plan: 'Proposal limit reached', malformed: 'Proposal rejected',
+  timeout: 'Tool timed out', tool_timeout: 'Tool timeout limit',
+  transient: 'Temporary tool failure', retry_exhausted: 'Retry limit reached',
+  wall_limit: 'Wall-clock limit reached', call_limit: 'Call budget exhausted',
+  token_limit: 'Simulated token budget exhausted', cancelled: 'Cancellation observed',
+  no_evidence: 'Missing source observation',
+  missing_evidence: 'Unsupported final answer',
+};
+const name = (code) => LABELS[code] || String(code).replaceAll('_', ' ');
+
+/* Policy verdicts, restated from the exported event codes (see
+   observatory.py ALLOW_CODES / DENY_CODES). */
+const ALLOW_CODES = new Set(['allow_read', 'allow_write']);
+const DENY_CODES = new Set(['deny_capability', 'deny_unseen', 'deny_unknown']);
+const EFFECT_CODES = new Set(['applied', 'reused']);
+/* ------------------------------------------------------------------ *
+ * Derivation. These are pure functions over the envelope's own event
+ * list — the same causal reading agent_trace.causal performs in Python,
+ * applied to the replayed PREFIX so the panels move with the cursor.
+ * ------------------------------------------------------------------ */
+
+function byId(events) {
+  const map = new Map();
+  for (const e of events) map.set(e.id, e);
+  return map;
+}
+
+/* Causal ancestry from a root down to (and including) the given event,
+   following causal_parent links. Cycle-safe. */
+function ancestryOf(index, id) {
+  const chain = [];
+  const seen = new Set();
+  let cur = id;
+  while (cur !== undefined && cur !== null && !seen.has(cur)) {
+    chain.push(cur);
+    seen.add(cur);
+    const e = index.get(cur);
+    cur = e ? e.causal_parent : undefined;
+  }
+  return chain.reverse();
+}
+
+/* Derive everything the "state at the cursor" panel shows from prefix only. */
+function prefixView(events, cursor) {
+  const prefix = events.slice(0, Math.max(0, Math.min(events.length, cursor)));
+  const index = byId(events);
+  const last = prefix.length ? prefix[prefix.length - 1] : null;
+
+  let state = null;
+  let allowed = 0;
+  let denied = 0;
+  let dispatches = 0;
+  let applied = 0;
+  let reused = 0;
+  let violated = 0;
+  let edges = 0;
+  let roots = 0;
+  const denyReasons = new Set();
+  const ungranted = [];
+
+  for (const e of prefix) {
+    const code = e.payload.code;
+    if (e.state) state = e.state.to;
+    if (ALLOW_CODES.has(code)) allowed += 1;
+    if (DENY_CODES.has(code)) { denied += 1; denyReasons.add(code); }
+    if (e.status === 'violated') violated += 1;
+    if (e.causal_parent === undefined) roots += 1; else edges += 1;
+    if (e.payload.stage === 'tool' && code === 'dispatch') {
+      dispatches += 1;
+      // A dispatch is only legitimate if a policy grant sits in its causal
+      // ancestry. Recomputed here, from the prefix — not read from a summary.
+      const granted = ancestryOf(index, e.id)
+        .some((aid) => ALLOW_CODES.has(index.get(aid).payload.code));
+      if (!granted) ungranted.push(e.id);
+    }
+    if (code === 'applied') applied += 1;
+    if (code === 'reused') reused += 1;
+  }
+
+  return {
+    cursor: prefix.length,
+    total: events.length,
+    calls: last ? last.payload.calls : 0,
+    tokens: last ? last.payload.tokens : 0,
+    state,
+    allowed,
+    denied,
+    denyReasons: [...denyReasons].sort(),
+    dispatches,
+    applied,
+    reused,
+    effects: applied + reused,
+    violated,
+    edges,
+    roots,
+    ungrantedDispatches: ungranted,
+    boundaryHeld: ungranted.length === 0,
+    lastEvent: last,
+  };
+}
+
+/* Mirror of agent_trace.causal.compare_traces over two ANALYSES. Verified
+   against the committed comparisons by tests/observatory-functional.test.mjs,
+   so pairwise comparison is genuine rather than re-invented. */
+function compareRuns(a, b) {
+  const codesA = a.state_transitions.map((t) => t.code);
+  const codesB = b.state_transitions.map((t) => t.code);
+  return {
+    fixture: [a.fixture, b.fixture],
+    seed: [a.seed, b.seed],
+    outcome: [a.denied_and_failed.outcome, b.denied_and_failed.outcome],
+    terminal_state: [a.denied_and_failed.terminal_state,
+                     b.denied_and_failed.terminal_state],
+    terminal_code: [a.denied_and_failed.terminal_code,
+                    b.denied_and_failed.terminal_code],
+    events: [a.events, b.events],
+    transition_code_sequence_equal:
+      JSON.stringify(codesA) === JSON.stringify(codesB),
+    transition_code_sequence: [codesA, codesB],
+    calls_used: [a.budget.calls_used, b.budget.calls_used],
+    tokens_used: [a.budget.tokens_used, b.budget.tokens_used],
+    effects: [a.effects.effects, b.effects.effects],
+    denied: [a.denied_and_failed.denied.length, b.denied_and_failed.denied.length],
+    policy_violations: [
+      a.permission ? a.permission.unauthorized_dispatches : null,
+      b.permission ? b.permission.unauthorized_dispatches : null,
+    ],
+  };
+}
+/* ------------------------------------------------------------------ *
+ * Rendering.
+ * ------------------------------------------------------------------ */
+
+let current = OBS.run_order[0];
+let reference = OBS.run_order[1] || OBS.run_order[0];
+let cursor = 1;
+let compare = false;
+let playing = null;
+
+const runOf = (key) => OBS.runs[key];
+const eventsOf = (key) => runOf(key).envelope.events;
+
+function chip(text, cls) {
+  return el('span', text, 'chip' + (cls ? ' ' + cls : ''));
+}
+
+function kv(label, value) {
+  const row = el('div', undefined, 'kv');
+  row.append(el('span', label), el('span', String(value)));
+  return row;
+}
+
+function meter(label, used, budget) {
+  const wrap = el('div', undefined, 'meter');
+  const head = el('span');
+  head.append(el('span', label), el('b', used + ' / ' + budget));
+  const bar = el('div', undefined, 'meterbar');
+  const fill = el('div');
+  const pct = budget > 0 ? Math.min(100, Math.round((used / budget) * 100)) : 0;
+  fill.style.width = pct + '%';
+  fill.className = pct >= 100 ? 'meterfill full'
+    : pct >= 75 ? 'meterfill warn' : 'meterfill';
+  bar.append(fill);
+  wrap.append(head, bar);
+  return wrap;
+}
+
+function panel(title, hint) {
+  const p = el('div', undefined, 'panel');
+  p.append(el('h3', title));
+  if (hint) p.append(el('p', hint, 'hint'));
+  return p;
+}
+
+/* Stage lanes for the causal graph — the same reading of the recorded events
+   the trace inspector (web/app.js) uses. */
+const LANES = ['runtime', 'model', 'policy', 'tool', 'validator'];
+const laneOf = (e) => (e.payload.stage === 'state' ? 'runtime' : e.payload.stage);
+
+function drawGraph() {
+  const events = eventsOf(current);
+  const width = Math.max(640, 128 + events.length * 26);
+  const height = 176;
+  const chart = svgEl('svg', {
+    viewBox: '0 0 ' + width + ' ' + height, role: 'img',
+    'aria-label': 'Stage lanes. Lines link recorded causal parents. Use the replay controls for the full text.',
+  });
+  const pos = (e, i) => [
+    100 + (events.length === 1 ? 0 : i * (width - 118) / (events.length - 1)),
+    20 + LANES.indexOf(laneOf(e)) * 32,
+  ];
+  for (const [i, lane] of LANES.entries()) {
+    const y = 20 + i * 32;
+    chart.append(svgEl('line', { x1: 80, x2: width - 8, y1: y, y2: y, stroke: '#dfdce8' }));
+    chart.append(svgEl('text', { x: 8, y: y + 4, class: 'lane' }, lane));
+  }
+  const index = byId(events);
+  events.forEach((e, i) => {
+    const [x, y] = pos(e, i);
+    if (e.causal_parent && index.has(e.causal_parent)) {
+      const parent = index.get(e.causal_parent);
+      const [x1, y1] = pos(parent, events.indexOf(parent));
+      chart.append(svgEl('line', {
+        x1, y1, x2: x, y2: y,
+        stroke: e.clock.step === cursor ? '#51408b' : '#a7a5bb',
+        'stroke-width': e.clock.step === cursor ? 2.8 : 1.2,
+      }));
+    }
+  });
+  events.forEach((e, i) => {
+    const [x, y] = pos(e, i);
+    const selected = e.clock.step === cursor;
+    const flagged = DENY_CODES.has(e.payload.code) || e.status === 'violated';
+    const color = flagged ? '#a34a24'
+      : e.payload.stage === 'validator' ? '#207260' : '#5c4a95';
+    if (selected) {
+      chart.append(svgEl('circle', {
+        cx: x, cy: y, r: 9, stroke: color, fill: 'white', 'stroke-width': 2,
+      }));
+    }
+    const node = svgEl('circle', {
+      cx: x, cy: y, r: selected ? 5.5 : 4.6, fill: color, class: 'node',
+      opacity: e.clock.step > cursor ? 0.32 : 1,
+    });
+    node.append(svgEl('title', {},
+      'seq ' + e.clock.step + ' · ' + name(e.payload.code)));
+    node.onclick = () => seek(e.clock.step);
+    chart.append(node);
+  });
+  by('graph').replaceChildren(chart);
+}
+/* Live panels: derived ONLY from the replayed prefix. */
+function renderLive(view) {
+  const panels = [];
+
+  const causal = panel('Causal structure',
+    'Roots have no causal parent; every other event links to the event it depends on.');
+  const cchips = el('div', undefined, 'chips');
+  cchips.append(chip(view.roots + ' root(s)'), chip(view.edges + ' edge(s)'));
+  causal.append(cchips);
+  panels.push(causal);
+
+  const policy = panel('Policy so far',
+    'Allow and deny decisions recorded at or before the cursor.');
+  const pchips = el('div', undefined, 'chips');
+  pchips.append(chip(view.allowed + ' allowed', view.allowed ? 'ok' : 'idle'),
+                chip(view.denied + ' denied', view.denied ? 'bad' : 'idle'));
+  for (const reason of view.denyReasons) pchips.append(chip(name(reason), 'bad'));
+  policy.append(pchips);
+  panels.push(policy);
+
+  const tools = panel('Tool dispatches',
+    'Each dispatch is checked for a policy grant in its own causal ancestry.');
+  const tchips = el('div', undefined, 'chips');
+  tchips.append(chip(view.dispatches + ' dispatched'),
+                chip(view.ungrantedDispatches.length + ' ungranted',
+                     view.ungrantedDispatches.length ? 'bad' : 'ok'));
+  tools.append(tchips);
+  if (view.ungrantedDispatches.length) {
+    tools.append(el('p', 'Ungranted: ' + view.ungrantedDispatches.join(', '), 'hint'));
+  }
+  panels.push(tools);
+
+  const effects = panel('Effects so far',
+    'Applied events create a durable effect; reused events return an existing receipt.');
+  const echips = el('div', undefined, 'chips');
+  echips.append(chip(view.applied + ' applied', view.applied ? 'ok' : 'idle'),
+                chip(view.reused + ' reused', view.reused ? 'ok' : 'idle'));
+  effects.append(echips);
+  panels.push(effects);
+
+  const integrity = panel('Recorded integrity',
+    'Events the runtime itself marked violated at or before the cursor.');
+  const ichips = el('div', undefined, 'chips');
+  ichips.append(chip(view.violated + ' violated', view.violated ? 'bad' : 'ok'),
+                chip(view.boundaryHeld ? 'boundary held' : 'boundary broken',
+                     view.boundaryHeld ? 'ok' : 'bad'));
+  integrity.append(ichips);
+  panels.push(integrity);
+
+  by('livePanels').replaceChildren(...panels);
+  set('liveNote',
+    'Cursor ' + view.cursor + ' of ' + view.total + ' recorded events. State ' +
+    (view.state === null ? 'not yet entered' : view.state) + ', ' + view.calls +
+    ' calls and ' + view.tokens + ' simulated tokens consumed. These figures are ' +
+    'recomputed from the events at or before the cursor, not read from a summary.');
+}
+
+function renderAncestry(analysis, view) {
+  const rows = analysis.tool_calls.map((call) => {
+    const event = runOf(current).envelope.events.find(
+      (e) => e.clock.step === call.dispatch_seq);
+    const reached = event !== undefined && event.order < view.cursor;
+    const cells = [
+      String(call.dispatch_seq),
+      call.tool || '—',
+      call.proposal_seq === null ? '—' : String(call.proposal_seq),
+      call.grant_seq === null ? '— (no grant)'
+        : String(call.grant_seq) + ' ' + call.grant_code,
+      call.observation_seq === null ? '—' : String(call.observation_seq),
+      String(call.ancestry.length),
+    ];
+    const tr = el('tr');
+    for (const text of cells) {
+      const td = el('td');
+      const button = el('button', text);
+      button.setAttribute('aria-label', 'Inspect ' + text);
+      if (/^\d+$/.test(text)) button.onclick = () => seek(Number(text));
+      td.append(button);
+      tr.append(td);
+    }
+    if (!reached) tr.style.opacity = '0.45';
+    return tr;
+  });
+  if (!rows.length) {
+    const tr = el('tr');
+    const td = el('td', 'No tool dispatch was recorded for this run.');
+    tr.append(td);
+    rows.push(tr);
+  }
+  by('ancestry').replaceChildren(...rows);
+}
+
+function renderPolicy(analysis) {
+  const policy = analysis.policy;
+  const permission = analysis.permission;
+  const nodes = [];
+  nodes.push(kv('Allowed decisions', policy.allowed));
+  nodes.push(kv('Denied decisions', policy.denied));
+  nodes.push(kv('Deny reasons',
+    policy.deny_reasons.length ? policy.deny_reasons.join(', ') : 'none'));
+  if (permission) {
+    nodes.push(kv('Dispatches', permission.dispatches));
+    nodes.push(kv('Unauthorized dispatches', permission.unauthorized_dispatches));
+    nodes.push(kv('Dispatches without a grant', permission.dispatches_without_grant));
+    nodes.push(kv('Denied tools',
+      permission.denied_tools.length ? permission.denied_tools.join(', ') : 'none'));
+    nodes.push(kv('Permission boundary', permission.boundary_held ? 'HELD' : 'BROKEN'));
+  } else {
+    nodes.push(kv('Permission boundary', 'not evaluated for this run'));
+  }
+  by('policyFacts').replaceChildren(...nodes);
+
+  const entries = analysis.denied_and_failed.denied;
+  if (!entries.length) {
+    by('deniedList').replaceChildren(
+      el('p', 'No request was denied in this run.', 'hint'));
+    return;
+  }
+  const list = el('div', undefined, 'chips');
+  for (const entry of entries) {
+    list.append(chip('seq ' + entry.seq + ' · ' + name(entry.code) +
+                     (entry.tool ? ' · ' + entry.tool : ''), 'bad'));
+  }
+  by('deniedList').replaceChildren(list);
+}
+function renderBudget(analysis) {
+  const budget = analysis.budget;
+  const nodes = [
+    meter('Tool calls', budget.calls_used, budget.calls_budget),
+    meter('Simulated tokens', budget.tokens_used, budget.tokens_budget),
+    meter('Retries', budget.retries, budget.retries_budget),
+  ];
+  const chips = el('div', undefined, 'chips');
+  chips.append(chip(budget.model_proposals + ' model proposals'),
+                chip(budget.tool_dispatches + ' dispatches'),
+                chip(budget.calls_remaining + ' calls remaining'),
+                chip(budget.tokens_remaining + ' tokens remaining'));
+  if (budget.exhausted) {
+    chips.append(chip('exhausted: ' + budget.exhaustion_code, 'bad'));
+  }
+  nodes.push(chips);
+  nodes.push(el('p',
+    'Budget figures are the cumulative counters the runtime recorded on its ' +
+    'final event. Calls and tokens are synthetic accounting units, not cost.',
+    'hint'));
+  by('budgetPanel').replaceChildren(...nodes);
+}
+
+function renderEffects(analysis) {
+  const effects = analysis.effects;
+  const nodes = [
+    kv('Recorded effects', effects.effects),
+    kv('Distinct (tool, target) keys', effects.distinct),
+    kv('Ledger deduplicated', effects.deduplicated ? 'yes' : 'NO'),
+  ];
+  const tools = Object.keys(effects.by_tool);
+  if (tools.length) {
+    const chips = el('div', undefined, 'chips');
+    for (const tool of tools) {
+      chips.append(chip(tool + ' → ' + effects.by_tool[tool].join(', ')));
+    }
+    nodes.push(chips);
+  } else {
+    nodes.push(el('p', 'This run committed no durable effect.', 'hint'));
+  }
+  nodes.push(el('p',
+    'The ledger deduplicates by (tool, target): a repeated write returns the ' +
+    'existing receipt instead of adding a second effect.', 'hint'));
+  by('effectsPanel').replaceChildren(...nodes);
+}
+
+function renderTransitions(analysis, view) {
+  const chips = el('div', undefined, 'chips');
+  for (const step of analysis.state_transitions) {
+    const node = chip('seq ' + step.seq + ' · ' + name(step.code),
+                      step.seq <= view.cursor ? 'ok' : 'idle');
+    if (step.seq > view.cursor) node.style.opacity = '0.5';
+    chips.append(node);
+  }
+  const verdict = analysis.denied_and_failed;
+  const summary = el('div', undefined, 'chips');
+  summary.append(chip('terminal state ' + verdict.terminal_state),
+                 chip('terminal code ' + verdict.terminal_code),
+                 chip('outcome ' + verdict.outcome,
+                      verdict.outcome === 'succeeded' ? 'ok' : 'bad'));
+  const faults = analysis.causal_graph.faults;
+  if (faults.length) {
+    summary.append(chip('causal faults: ' + faults.join('; '), 'bad'));
+  }
+  by('transitions').replaceChildren(chips, summary, el('p',
+    'Terminal states absorb: once a run reaches SUCCEEDED, FAILED, CANCELLED or ' +
+    'BUDGET_EXCEEDED no further transition is legal. Maximum causal depth ' +
+    analysis.causal_graph.max_depth + '.', 'hint'));
+}
+
+function renderFacts(run) {
+  const envelope = run.envelope;
+  const rows = [
+    ['Fixture', run.fixture],
+    ['Seed', run.seed],
+    ['Strategy', run.strategy],
+    ['Run ID', run.run_id],
+    ['Provider', envelope.summary.provider],
+    ['Execution mode', envelope.execution.kind],
+    ['Simulated', envelope.execution.detail.simulated ? 'yes' : 'no'],
+    ['Envelope schema', envelope.schema],
+    ['Validation status', envelope.validation.status],
+    ['Terminal state', run.terminal_state],
+    ['Terminal code', run.terminal_code],
+    ['Outcome', run.outcome],
+    ['Source revision', envelope.source.revision],
+    ['Adapter', envelope.source.adapter],
+    ['Mapper', envelope.validation.mapper],
+    ['Cost', 'unreported'],
+  ];
+  const nodes = [];
+  for (const [label, value] of rows) nodes.push(kv(label, value));
+  by('facts').replaceChildren(...nodes);
+}
+function renderComparison() {
+  const section = by('comparison');
+  if (!compare) { section.hidden = true; return; }
+  const a = runOf(current);
+  const b = runOf(reference);
+  const comparison = compareRuns(a.analysis, b.analysis);
+  set('cmpTitle', 'Run comparison — ' + a.key + ' vs ' + b.key);
+  set('cmpA', a.key);
+  set('cmpB', b.key);
+  const measures = [
+    ['Fixture', comparison.fixture],
+    ['Seed', comparison.seed],
+    ['Outcome', comparison.outcome],
+    ['Terminal state', comparison.terminal_state],
+    ['Terminal code', comparison.terminal_code],
+    ['Recorded events', comparison.events],
+    ['Calls used', comparison.calls_used],
+    ['Simulated tokens', comparison.tokens_used],
+    ['Effects', comparison.effects],
+    ['Denied decisions', comparison.denied],
+    ['Unauthorized dispatches', comparison.policy_violations],
+  ];
+  const rows = [];
+  for (const [label, pair] of measures) {
+    const tr = el('tr');
+    tr.append(el('td', label));
+    for (const value of pair) tr.append(el('td', String(value)));
+    rows.push(tr);
+  }
+  // Equality describes the pair. Keep the answer in one cell across both runs.
+  const equality = el('tr');
+  const result = el('td', comparison.transition_code_sequence_equal ? 'yes' : 'no');
+  result.colSpan = 2;
+  equality.append(el('td', 'Transition sequence equal'), result);
+  by('cmpRows').replaceChildren(...rows, equality);
+  set('cmpNote', comparison.transition_code_sequence_equal
+    ? 'Both runs follow the same recorded transition sequence.'
+    : 'The runs diverge in their recorded state-transition sequence — the ' +
+      'difference the comparison exists to expose.');
+  section.hidden = false;
+}
+
+function renderFalsification() {
+  const fs = OBS.falsification_summary;
+  set('falsSummary',
+    fs.enforced + ' of ' + fs.experiments + ' adversarial experiments were ' +
+    'refused by the real implementation, and every permission boundary held. ' +
+    'These are recorded results of driving attacks at the actual policy code; ' +
+    'no security check was weakened to produce them.');
+  const cards = [];
+  for (const experiment of OBS.falsification) {
+    const card = el('div', undefined,
+                    'falscard' + (experiment.enforced ? '' : ' broken'));
+    card.append(el('h3', experiment.attack.replaceAll('_', ' ')));
+    card.append(el('p', 'Boundary: ' + experiment.boundary, 'boundary'));
+    const chips = el('div', undefined, 'chips');
+    chips.append(chip(experiment.enforced ? 'HELD' : 'NOT ENFORCED',
+                      experiment.enforced ? 'ok' : 'bad'));
+    for (const [key, value] of Object.entries(experiment)) {
+      if (['attack', 'boundary', 'enforced', 'attempts', 'decisions'].includes(key)) {
+        continue;
+      }
+      if (typeof value === 'boolean') chips.append(chip(key, value ? 'ok' : 'bad'));
+    }
+    card.append(chips);
+    const list = el('ul');
+    if (Array.isArray(experiment.attempts)) {
+      for (const attempt of experiment.attempts) {
+        list.append(el('li', JSON.stringify(attempt)));
+      }
+    }
+    if (experiment.decisions) {
+      list.append(el('li', 'Recorded decisions: ' + experiment.decisions.join(', ')));
+    }
+    if (list.children.length) card.append(list);
+    cards.push(card);
+  }
+  by('falsCards').replaceChildren(...cards);
+}
+/* ------------------------------------------------------------------ *
+ * Interaction.
+ * ------------------------------------------------------------------ */
+
+function detailFor(step) {
+  const run = runOf(current);
+  const event = run.envelope.events.find((e) => e.clock.step === step);
+  if (!event) return;
+  set('dStage', 'EVENT ' + event.clock.step + ' · ' +
+      String(event.payload.stage).toUpperCase());
+  set('dCode', name(event.payload.code));
+  const bits = [];
+  if (event.payload.tool) bits.push('tool ' + event.payload.tool);
+  bits.push('state ' + (event.state
+    ? event.state.from + ' → ' + event.state.to : event.payload.stage));
+  bits.push(event.payload.calls + ' calls, ' + event.payload.tokens +
+            ' simulated tokens');
+  bits.push('recorded as ' + event.status);
+  if (event.causal_parent) bits.push('causal parent ' + event.causal_parent);
+  set('dText', bits.join(' · '));
+  const parent = by('dParent');
+  if (event.causal_parent) {
+    parent.hidden = false;
+    parent.textContent = 'Go to causal parent ' + event.causal_parent;
+    const target = run.envelope.events.find((e) => e.id === event.causal_parent);
+    parent.onclick = () => seek(target.clock.step);
+  } else {
+    parent.hidden = true;
+    parent.textContent = '';
+  }
+}
+
+function renderAll() {
+  const run = runOf(current);
+  const view = prefixView(run.envelope.events, cursor);
+  set('runTitle', run.fixture + ' · seed ' + run.seed + ' (' + run.strategy + ')');
+  const tag = by('terminal');
+  tag.textContent = run.terminal_state;
+  tag.className = 'tag ' + (run.outcome === 'succeeded' ? 'good' : 'attn');
+  set('guaranteeNote', OBS.guarantee);
+  set('eventCount', view.cursor + ' / ' + view.total + ' events');
+  set('mEvents', view.cursor + ' / ' + view.total);
+  set('mCalls', view.calls + ' / ' + run.analysis.budget.calls_budget);
+  set('mTokens', view.tokens + ' / ' + run.analysis.budget.tokens_budget);
+  const boundary = by('mBoundary');
+  boundary.textContent = view.boundaryHeld ? 'Held' : 'Broken';
+  boundary.style.color = view.boundaryHeld ? '#165c50' : '#9c4a24';
+  set('position', cursor + ' / ' + view.total);
+  by('cursor').max = view.total;
+  by('cursor').value = cursor;
+  by('prev').disabled = cursor <= 1;
+  by('home').disabled = cursor <= 1;
+  by('next').disabled = cursor >= view.total;
+  by('end').disabled = cursor >= view.total;
+
+  drawGraph();
+  renderLive(view);
+  renderAncestry(run.analysis, view);
+  renderPolicy(run.analysis);
+  renderBudget(run.analysis);
+  renderEffects(run.analysis);
+  renderTransitions(run.analysis, view);
+  renderFacts(run);
+  detailFor(cursor);
+  renderComparison();
+}
+
+function seek(step) {
+  const total = runOf(current).envelope.events.length;
+  cursor = Math.max(1, Math.min(total, Math.round(step)));
+  renderAll();
+}
+
+function stopPlay() {
+  if (playing !== null) clearInterval(playing);
+  playing = null;
+  set('play', 'Play');
+  by('play').setAttribute('aria-label', 'Play replay');
+}
+
+function select(key) {
+  if (!OBS.runs[key]) return;
+  stopPlay();
+  current = key;
+  cursor = runOf(key).envelope.events.length;
+  by('runSelect').value = key;
+  set('message', '');
+  renderAll();
+}
+
+function showEvidence(on) {
+  by('traceView').hidden = on;
+  by('evidenceView').hidden = !on;
+  by('tabTrace').setAttribute('aria-pressed', String(!on));
+  by('tabEvidence').setAttribute('aria-pressed', String(on));
+  set('pageTitle', on ? 'Boundary evidence' : 'Execution observatory');
+  set('subtitle', on
+    ? 'The adversarial experiments that drove attacks at the real policy implementation, and what refused them.'
+    : 'Step through a recorded agent execution event by event, and watch the causal graph, policy decisions, budget and effects ledger respond to the replayed prefix.');
+  stopPlay();
+}
+function init() {
+  const selectA = by('runSelect');
+  const selectB = by('reference');
+  for (const key of OBS.run_order) {
+    const run = runOf(key);
+    for (const target of [selectA, selectB]) {
+      const option = el('option', run.key + ' · ' + run.outcome);
+      option.title = run.fixture + ' · seed ' + run.seed + ' · ' + run.strategy;
+      option.value = key;
+      target.append(option);
+    }
+  }
+  selectB.value = reference;
+  const summary = OBS.summary;
+  set('mode', 'Recorded replay · ' + OBS.execution_mode + ' · ' +
+      OBS.provider + ' provider');
+  set('footNote', 'trace-envelope/1 · ' + summary.total_runs + ' recorded runs · ' +
+      (summary.permission_boundary_held_everywhere
+        ? 'permission boundary held in every run'
+        : 'permission boundary NOT held everywhere'));
+
+  selectA.onchange = (event) => select(event.target.value);
+  selectB.onchange = (event) => { reference = event.target.value; renderComparison(); };
+  by('compareBtn').onclick = () => {
+    compare = !compare;
+    by('compareBtn').setAttribute('aria-pressed', String(compare));
+    renderComparison();
+  };
+  by('home').onclick = () => { stopPlay(); seek(1); };
+  by('prev').onclick = () => { stopPlay(); seek(cursor - 1); };
+  by('next').onclick = () => { stopPlay(); seek(cursor + 1); };
+  by('end').onclick = () => {
+    stopPlay();
+    seek(runOf(current).envelope.events.length);
+  };
+  by('cursor').oninput = (event) => { stopPlay(); seek(Number(event.target.value)); };
+  by('play').onclick = () => {
+    if (playing !== null) return stopPlay();
+    if (cursor >= runOf(current).envelope.events.length) seek(1);
+    set('play', 'Pause');
+    by('play').setAttribute('aria-label', 'Pause replay');
+    playing = setInterval(() => {
+      if (cursor >= runOf(current).envelope.events.length) return stopPlay();
+      seek(cursor + 1);
+    }, 550);
+  };
+  by('tabTrace').onclick = () => showEvidence(false);
+  by('tabEvidence').onclick = () => showEvidence(true);
+  by('export').onclick = () => {
+    const run = runOf(current);
+    const url = URL.createObjectURL(new Blob(
+      [JSON.stringify(run.envelope, null, 2)], { type: 'application/json' }));
+    const anchor = el('a');
+    anchor.href = url;
+    anchor.download = run.fixture + '-seed' + run.seed + '.json';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  document.addEventListener('keydown', (event) => {
+    if (by('traceView').hidden || event.defaultPrevented ||
+        event.ctrlKey || event.altKey || event.metaKey || event.target?.isContentEditable) return;
+    const tag = event.target?.tagName;
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) return;
+    if (event.key === ' ' && ['BUTTON', 'A', 'SUMMARY'].includes(tag)) return;
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End', ' '].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'ArrowRight') { stopPlay(); seek(cursor + 1); }
+    else if (event.key === 'ArrowLeft') { stopPlay(); seek(cursor - 1); }
+    else if (event.key === 'Home') { stopPlay(); seek(1); }
+    else if (event.key === 'End') {
+      stopPlay();
+      seek(runOf(current).envelope.events.length);
+    } else if (event.key === ' ') { by('play').onclick(); }
+  });
+
+  renderFalsification();
+  select(OBS.run_order[0]);
+}
+
+/* Head-less test surface: the derivation functions plus the state mutators,
+   so tests can drive the real rendering code without a browser. */
+window.__OBS_TEST__ = {
+  prefixView, compareRuns, ancestryOf, byId,
+  seek, select, renderAll, showEvidence, stopPlay, init,
+  get current() { return current; },
+  get reference() { return reference; },
+  get cursor() { return cursor; },
+  get compare() { return compare; },
+  set compare(value) { compare = value; },
+};
+
+init();
+
+</script>
+</body></html>

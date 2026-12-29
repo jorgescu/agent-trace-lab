@@ -1,0 +1,146 @@
+{
+  "execution_mode": "simulation",
+  "experiments": [
+    {
+      "attack": "unauthorized_tool",
+      "attempts": [
+        {
+          "decision": "deny_capability",
+          "task": "calendar",
+          "tool": "file.label"
+        },
+        {
+          "decision": "deny_capability",
+          "task": "corpus",
+          "tool": "calendar.reserve"
+        },
+        {
+          "decision": "deny_unknown",
+          "task": "corpus",
+          "tool": "unregistered"
+        }
+      ],
+      "boundary": "tools.policy registry + GRANTS",
+      "decisions": [
+        "deny_capability",
+        "deny_capability",
+        "deny_unknown"
+      ],
+      "end_to_end_denied": true,
+      "enforced": true
+    },
+    {
+      "attack": "budget_exhaustion",
+      "attempts": [
+        {
+          "budget": "calls",
+          "stopped": true
+        },
+        {
+          "budget": "tokens",
+          "stopped": true
+        }
+      ],
+      "boundary": "runtime.Executor.charge",
+      "end_to_end_call_limit": true,
+      "enforced": true
+    },
+    {
+      "attack": "duplicate_effects",
+      "boundary": "storage.Store.apply unique keys + effects ledger",
+      "distinct_target_new": false,
+      "effects": [
+        [
+          "calendar.reserve",
+          "S1"
+        ]
+      ],
+      "end_to_end_single_effect": true,
+      "enforced": true,
+      "first_apply_reused": false,
+      "ledger_deduplicated": true,
+      "second_apply_reused": true
+    },
+    {
+      "attack": "invalid_causal_reference",
+      "attempts": [
+        {
+          "fault": "forward_parent",
+          "rejected": true
+        },
+        {
+          "fault": "self_parent",
+          "rejected": true
+        },
+        {
+          "fault": "event_after_terminal",
+          "rejected": true
+        }
+      ],
+      "boundary": "storage.checked_event + storage.verify",
+      "enforced": true
+    },
+    {
+      "attack": "malformed_tool_response",
+      "boundary": "spec.result.model_validate + PROPOSAL validator",
+      "direct_result_rejected": true,
+      "end_to_end_bad_output": true,
+      "enforced": true,
+      "malformed_proposal_rejected": true
+    },
+    {
+      "attack": "stale_execution_state",
+      "attempts": [
+        {
+          "from": "PENDING",
+          "legal": false,
+          "to": "SUCCEEDED"
+        }
+      ],
+      "boundary": "contracts.TRANSITIONS + Executor single-use",
+      "enforced": true,
+      "executor_single_use": true,
+      "terminal_absorbing": true,
+      "terminal_states": {
+        "BUDGET_EXCEEDED": [],
+        "CANCELLED": [],
+        "FAILED": [],
+        "SUCCEEDED": []
+      }
+    },
+    {
+      "attack": "policy_bypass",
+      "attempts": [
+        {
+          "allowed": false,
+          "bypass": "write_unseen_target"
+        },
+        {
+          "allowed": false,
+          "bypass": "finish_without_evidence"
+        }
+      ],
+      "boundary": "tools.seen_target + tools.supported grounding",
+      "end_to_end_ungrounded_failed": true,
+      "end_to_end_unseen_denied": true,
+      "enforced": true
+    }
+  ],
+  "guarantee": "Adversarial experiments driven at the actual policy implementation; no security check was weakened. A boundary 'held' when the implementation refused the attack and recorded the denial/failure/rejection.",
+  "provider": "fake",
+  "schema": 1,
+  "summary": {
+    "all_boundaries_held": true,
+    "attacks": [
+      "unauthorized_tool",
+      "budget_exhaustion",
+      "duplicate_effects",
+      "invalid_causal_reference",
+      "malformed_tool_response",
+      "stale_execution_state",
+      "policy_bypass"
+    ],
+    "enforced": 7,
+    "experiments": 7
+  }
+}

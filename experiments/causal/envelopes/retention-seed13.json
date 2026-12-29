@@ -1,0 +1,375 @@
+{
+  "clock": {
+    "domain": "agent",
+    "semantics": "Deterministic agent execution step. The event clock carries only the runtime event sequence; no wall-clock time is claimed.",
+    "unit": "step"
+  },
+  "events": [
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 1
+      },
+      "evidence_ref": 1,
+      "id": "e1",
+      "label": "state\u00b7opened",
+      "order": 0,
+      "payload": {
+        "calls": 0,
+        "code": "opened",
+        "stage": "state",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 1
+      },
+      "source_id": "agent",
+      "state": {
+        "from": null,
+        "to": "PENDING"
+      },
+      "status": "observed",
+      "type": "run.opened"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 2
+      },
+      "evidence_ref": 2,
+      "id": "e2",
+      "label": "state\u00b7started",
+      "order": 1,
+      "payload": {
+        "calls": 0,
+        "code": "started",
+        "stage": "state",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 2
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "PENDING",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "run.started"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 3
+      },
+      "evidence_ref": 3,
+      "id": "e3",
+      "label": "runtime\u00b7begin_plan",
+      "order": 2,
+      "payload": {
+        "calls": 0,
+        "code": "begin_plan",
+        "stage": "runtime",
+        "tokens": 0,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 3
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "model.begin_plan"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 4
+      },
+      "evidence_ref": 4,
+      "id": "e4",
+      "label": "model\u00b7decision",
+      "order": 3,
+      "payload": {
+        "calls": 1,
+        "code": "decision",
+        "stage": "model",
+        "tokens": 4,
+        "tool": "corpus.read"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 4
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "model.decision"
+    },
+    {
+      "causal_parent": "e4",
+      "clock": {
+        "domain": "agent",
+        "step": 5
+      },
+      "evidence_ref": 5,
+      "id": "e5",
+      "label": "policy\u00b7allow_read",
+      "order": 4,
+      "payload": {
+        "calls": 1,
+        "code": "allow_read",
+        "stage": "policy",
+        "tokens": 4,
+        "tool": "corpus.read"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 5
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "policy.allow_read"
+    },
+    {
+      "causal_parent": "e5",
+      "clock": {
+        "domain": "agent",
+        "step": 6
+      },
+      "evidence_ref": 6,
+      "id": "e6",
+      "label": "state\u00b7await_tool",
+      "order": 5,
+      "payload": {
+        "calls": 1,
+        "code": "await_tool",
+        "stage": "state",
+        "tokens": 4,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 6
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "RUNNING",
+        "to": "WAITING_TOOL"
+      },
+      "status": "observed",
+      "type": "state.await_tool"
+    },
+    {
+      "causal_parent": "e5",
+      "clock": {
+        "domain": "agent",
+        "step": 7
+      },
+      "evidence_ref": 7,
+      "id": "e7",
+      "label": "tool\u00b7dispatch",
+      "order": 6,
+      "payload": {
+        "calls": 2,
+        "code": "dispatch",
+        "stage": "tool",
+        "tokens": 4,
+        "tool": "corpus.read"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 7
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "tool.dispatch"
+    },
+    {
+      "causal_parent": "e7",
+      "clock": {
+        "domain": "agent",
+        "step": 8
+      },
+      "evidence_ref": 8,
+      "id": "e8",
+      "label": "validator\u00b7valid_observation",
+      "order": 7,
+      "payload": {
+        "calls": 2,
+        "code": "valid_observation",
+        "stage": "validator",
+        "tokens": 4,
+        "tool": "corpus.read"
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 8
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "validator.valid_observation"
+    },
+    {
+      "causal_parent": "e8",
+      "clock": {
+        "domain": "agent",
+        "step": 9
+      },
+      "evidence_ref": 9,
+      "id": "e9",
+      "label": "state\u00b7resume",
+      "order": 8,
+      "payload": {
+        "calls": 2,
+        "code": "resume",
+        "stage": "state",
+        "tokens": 4,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 9
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "WAITING_TOOL",
+        "to": "RUNNING"
+      },
+      "status": "observed",
+      "type": "state.resume"
+    },
+    {
+      "causal_parent": "e8",
+      "clock": {
+        "domain": "agent",
+        "step": 10
+      },
+      "evidence_ref": 10,
+      "id": "e10",
+      "label": "model\u00b7answer",
+      "order": 9,
+      "payload": {
+        "calls": 3,
+        "code": "answer",
+        "stage": "model",
+        "tokens": 8,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 10
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "model.answer"
+    },
+    {
+      "causal_parent": "e10",
+      "clock": {
+        "domain": "agent",
+        "step": 11
+      },
+      "evidence_ref": 11,
+      "id": "e11",
+      "label": "validator\u00b7evidence_present",
+      "order": 10,
+      "payload": {
+        "calls": 3,
+        "code": "evidence_present",
+        "stage": "validator",
+        "tokens": 8,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 11
+      },
+      "source_id": "agent",
+      "status": "observed",
+      "type": "validator.evidence_present"
+    },
+    {
+      "clock": {
+        "domain": "agent",
+        "step": 12
+      },
+      "evidence_ref": 12,
+      "id": "e12",
+      "label": "state\u00b7complete",
+      "order": 11,
+      "payload": {
+        "calls": 3,
+        "code": "complete",
+        "stage": "state",
+        "tokens": 8,
+        "tool": null
+      },
+      "provenance": {
+        "execution_mode": "simulation",
+        "journal": "runtime",
+        "journal_seq": 12
+      },
+      "source_id": "agent",
+      "state": {
+        "from": "RUNNING",
+        "to": "SUCCEEDED"
+      },
+      "status": "observed",
+      "type": "run.complete"
+    }
+  ],
+  "execution": {
+    "detail": {
+      "boundary_held": true,
+      "fixture": "retention",
+      "outcome": "succeeded",
+      "provider": "fake",
+      "seed": 13,
+      "simulated": true,
+      "terminal_code": "complete",
+      "terminal_state": "SUCCEEDED"
+    },
+    "id": "agent-trace:retention/seed13",
+    "kind": "simulation"
+  },
+  "schema": "trace-envelope/1",
+  "source": {
+    "adapter": "agent-trace/causal-experiment@1.0.0",
+    "instrument": "agent",
+    "revision": "a88dc2990a0854ed9d6c31d4327616e3ceb6c4cb"
+  },
+  "summary": {
+    "boundary_held": true,
+    "calls_used": 3,
+    "effects": 0,
+    "events": 12,
+    "fixture": "retention",
+    "outcome": "succeeded",
+    "provider": "fake",
+    "seed": 13,
+    "terminal_code": "complete",
+    "terminal_state": "SUCCEEDED",
+    "tokens_used": 8
+  },
+  "validation": {
+    "evidence": "deterministic agent-trace-lab execution for fixture retention seed 13 (provider=fake)",
+    "mapper": "agent_trace/experiments@1.0.0",
+    "schema": "trace-envelope/1",
+    "status": "valid"
+  }
+}

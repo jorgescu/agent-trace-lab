@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202238"><title>Agent Trace Observatory</title><style>/*__OBS_BASE_CSS__*/</style><style>/*__OBS_EXTRA_CSS__*/</style></head><body>
+<header><div class="top"><div class="brand"><span class="logo" aria-hidden="true">⌁</span> Agent Trace Observatory</div><nav aria-label="Workspace"><button id="tabTrace" aria-pressed="true">Execution observatory</button><button id="tabEvidence" aria-pressed="false">Boundary evidence</button></nav></div></header>
+<main>
+<div class="hero"><div><p class="eyebrow">AGENT EXECUTION OBSERVABILITY</p><h1 id="pageTitle">Execution observatory</h1><p id="subtitle">Step through a recorded agent execution event by event, and watch the causal graph, policy decisions, budget and effects ledger respond to the replayed prefix.</p></div><span class="mode" id="mode">Loading…</span></div>
+<section id="traceView">
+<div class="controls"><div><label for="runSelect">Recorded execution</label><select id="runSelect"></select></div><div><label for="reference">Compare with</label><select id="reference"></select></div><button id="compareBtn" aria-pressed="false">Compare runs</button></div>
+<section class="card maincard"><div class="titlebar"><div><p class="eyebrow">SELECTED RUN</p><h2 id="runTitle">Loading…</h2></div><span id="terminal" class="tag"></span></div><p id="guaranteeNote" class="summary"></p>
+<div class="metrics"><div><span>Events replayed</span><strong id="mEvents">—</strong></div><div><span>Calls used</span><strong id="mCalls">—</strong></div><div><span>Simulated tokens</span><strong id="mTokens">—</strong></div><div><span>Permission boundary</span><strong id="mBoundary">—</strong></div></div></section>
+<div class="grid">
+<section class="card graphcard"><div class="titlebar"><div><p class="eyebrow">CAUSAL GRAPH</p><h2>Recorded decision path</h2></div><span class="muted" id="eventCount"></span></div>
+<div id="graph" aria-label="Causal graph of recorded events"></div>
+<div class="transport"><button id="home" aria-label="Jump to first event">⏮</button><button id="prev" aria-label="Previous event">‹</button><button id="play" aria-label="Play replay">Play</button><button id="next" aria-label="Next event">›</button><button id="end" aria-label="Jump to last event">⏭</button><input id="cursor" type="range" min="1" value="1" aria-label="Replay event"><output id="position" for="cursor"></output></div>
+<div class="detail" aria-live="polite"><div class="eyebrow" id="dStage"></div><h3 id="dCode"></h3><p id="dText"></p><button id="dParent" hidden></button></div></section>
+<aside class="card"><p class="eyebrow">RUN EVIDENCE</p><h2>Provenance</h2><dl id="facts"></dl><button id="export">Export envelope JSON</button></aside>
+</div>
+<section class="card" id="liveCard"><p class="eyebrow">LIVE PREFIX · RECOMPUTED FROM THE REPLAYED EVENTS ALONE</p><h2>State at the cursor</h2><p class="summary" id="liveNote"></p><div id="livePanels"></div></section>
+<div class="grid">
+<section class="card"><p class="eyebrow">TOOL-CALL ANCESTRY</p><h2>Proposal → grant → dispatch → observation</h2><div class="scroll"><table><thead><tr><th>Dispatch</th><th>Tool</th><th>Proposal</th><th>Grant</th><th>Observation</th><th>Ancestry</th></tr></thead><tbody id="ancestry"></tbody></table></div></section>
+<section class="card"><p class="eyebrow">POLICY</p><h2>Permission decisions</h2><dl id="policyFacts"></dl><div id="deniedList"></div></section>
+</div>
+<div class="grid">
+<section class="card"><p class="eyebrow">BUDGET</p><h2>Consumption against the case budget</h2><div id="budgetPanel"></div></section>
+<section class="card"><p class="eyebrow">EFFECTS LEDGER</p><h2>Durable effects</h2><div id="effectsPanel"></div></section>
+</div>
+<section class="card"><p class="eyebrow">STATE TRANSITIONS</p><h2>Run lifecycle</h2><div id="transitions"></div></section>
+<section class="card" id="comparison" hidden><p class="eyebrow">DETERMINISTIC COMPARISON</p><h2 id="cmpTitle">Run comparison</h2><div class="scroll"><table><thead><tr><th>Measure</th><th id="cmpA">A</th><th id="cmpB">B</th></tr></thead><tbody id="cmpRows"></tbody></table></div><p class="summary" id="cmpNote"></p></section>
+</section>
+<section id="evidenceView" class="card" hidden><p class="eyebrow">ADVERSARIAL BOUNDARY EVIDENCE</p><h2>Policy falsification</h2><p class="summary" id="falsSummary"></p><div id="falsCards"></div></section>
+<p id="message" role="status"></p><footer><span>Agent Trace Observatory</span><span id="footNote">Deterministic fake provider · trace-envelope/1</span></footer></main>
+<script id="obsData" type="application/json">/*__OBS_DATA__*/</script>
+<script>
+/*__OBS_JS__*/
+</script>
+</body></html>
